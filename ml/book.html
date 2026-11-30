@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>هنر چندزبانگی | کتاب و تمرین‌های ML5</title>
+<title>هنر چندزبانگی | کتاب و تمرین‌های ML6</title>
 <meta name="theme-color" content="#0B3D5C">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
@@ -15,10 +15,9 @@
 <meta property="og:description" content="چگونه با یادگیری زبان‌ها، دنیا را متفاوت ببینیم؟">
 <meta property="og:type" content="book">
 <meta property="og:locale" content="fa_IR">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="games/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Vazirmatn';src:url('games/assets/vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}
 /* Layout: fixed right sidebar of contents + a single reading column; chapters are bands with a number badge. */
 :root{
   --bg:#F4F5F0; --surface:#FDFCF9; --raise:#EAECE5; --ink:#14213D; --ink-2:#566074; --line:#DDD9CC;
@@ -296,6 +295,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <script defer src="games/shared/practice.js"></script>
 <script defer src="games/recall/library.js"></script>
 <script defer src="workbook.js"></script>
+<script defer src="./reader-pwa.js"></script>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -490,7 +490,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
             <a class="btn btn-line" href="#chapters">فهرست فصل‌ها</a>
           </div>
         </div>
-        <figure class="hero-art"><img src="img/doodle-books.webp" width="886" height="830" alt="" decoding="async"></figure>
+        <figure class="hero-art"><img src="img/doodle-books-450.webp" srcset="img/doodle-books-450.webp 450w, img/doodle-books.webp 886w" sizes="(max-width:720px) 150px, 210px" fetchpriority="high" width="886" height="830" alt="" decoding="async"></figure>
       </div>
       <div class="search-trigger">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -2692,7 +2692,6 @@ Gesprächsabschluss</p></td>
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openM()}
   });
 })();
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){})})}
 </script>
 </body>
 </html>
