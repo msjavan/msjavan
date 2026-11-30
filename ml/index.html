@@ -67,7 +67,13 @@ h1{font-size:clamp(2rem,9vw,2.5rem);line-height:1.35;font-weight:900;margin:0 0 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script defer src="./reader-pwa.js"></script>
-</head>
+<script defer src="./game-player.js"></script>
+<style>
+.game-player{width:min(52rem,96vw);height:min(52rem,92dvh);padding:0;border:1px solid var(--line);border-radius:1rem;background:var(--surface);color:var(--ink)}
+.game-player[open]{display:flex;flex-direction:column}.game-player::backdrop{background:#101827bf}.game-player header{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1rem}.game-player button{font:inherit;min-height:44px;cursor:pointer;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:0 .8rem}.game-player iframe{width:100%;flex:1;min-height:0;border:0}#games>nav{margin-top:.5rem}
+#games [data-play]{justify-content:flex-start;gap:.8rem;text-align:start}
+#games [data-play] img{flex:none;border-radius:.55rem}
+</style></head>
 <body>
 
 <main class="screen">
@@ -77,7 +83,17 @@ h1{font-size:clamp(2rem,9vw,2.5rem);line-height:1.35;font-weight:900;margin:0 0 
   <p class="author">دکتر مرتضی سرگلزایی جوان</p>
   <div class="actions">
     <a class="btn btn-primary" href="./book.html">شروع مطالعهٔ کتاب ←</a>
-    <a class="btn btn-line" href="./landing.html#games">بازیها و تمرینها</a>
+    <a class="btn btn-line" href="./landing.html">معرفی کتاب و فهرست فصل‌ها</a>
+    <details id="games"><summary class="btn btn-line">بازی‌ها و تمرین‌ها</summary><nav class="actions" aria-label="انتخاب بازی"><a class="btn btn-line" data-play="ریز‌بین" href="games/index.html#play/second-half"><img src="games/assets/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">ریز‌بین</a>
+<a class="btn btn-line" data-play="هم‌صدا" href="games/echo/index.html"><img src="games/echo/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">هم‌صدا</a>
+<a class="btn btn-line" data-play="منظورش چی بود؟" href="games/context/index.html"><img src="games/context/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">منظورش چی بود؟</a>
+<a class="btn btn-line" data-play="یادم بیار" href="games/recall/index.html"><img src="games/recall/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">یادم بیار</a>
+<a class="btn btn-line" data-play="حرکت بعد" href="games/move/index.html"><img src="games/move/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">حرکت بعد</a>
+<a class="btn btn-line" data-play="ضرب‌گیر" href="games/rhythm/index.html"><img src="games/rhythm/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">ضرب‌گیر</a>
+<a class="btn btn-line" data-play="قبلش بنویس" href="games/forecast/index.html?view=new"><img src="games/forecast/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">قبلش بنویس</a>
+<a class="btn btn-line" data-play="مصاحبهٔ سه‌نوبتی" href="games/interview/index.html"><img src="games/interview/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">مصاحبهٔ سه‌نوبتی</a>
+<a class="btn btn-line" data-play="وقتی کلمه یادت نیست" href="games/describe/index.html"><img src="games/describe/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">وقتی کلمه یادت نیست</a>
+<a class="btn btn-line" data-play="گزارش را بخوان" href="games/report/index.html"><img src="games/report/icon-192.png" width="40" height="40" alt="" loading="lazy" decoding="async">گزارش را بخوان</a></nav></details>
   </div>
   <button class="install" id="install" hidden>نصب اپلیکیشن</button>
   <p class="foot">نسخهٔ آنلاین رایگان · ML6</p>
@@ -86,7 +102,8 @@ h1{font-size:clamp(2rem,9vw,2.5rem);line-height:1.35;font-weight:900;margin:0 0 
 <script>
 (function(){
   // Keep old deep links working: the former landing page now lives in landing.html.
-  var old=["#hero","#games","#journey","#toc","#preview","#audience","#author","#faq"];
+  if(location.hash==='#games') document.getElementById('games').open=true;
+  var old=["#hero","#journey","#toc","#preview","#audience","#author","#faq"];
   if(location.hash && old.indexOf(location.hash)>-1){location.replace("./landing.html"+location.hash);return}
 
   var btn=document.getElementById("install"),prompt=null;
@@ -100,5 +117,6 @@ h1{font-size:clamp(2rem,9vw,2.5rem);line-height:1.35;font-weight:900;margin:0 0 
 })();
 </script>
 
+<dialog class="game-player" aria-labelledby="playing-title"><header><strong id="playing-title"></strong><button type="button" autofocus>بستن بازی</button></header></dialog>
 </body>
 </html>

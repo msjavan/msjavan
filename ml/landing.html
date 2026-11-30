@@ -227,7 +227,11 @@ img{max-width:100%;height:auto}
 <link rel="stylesheet" href="games.css">
 <script defer src="games.js"></script>
 <script defer src="./reader-pwa.js"></script>
-</head>
+<script defer src="./game-player.js"></script>
+<style>
+.game-player{width:min(52rem,96vw);height:min(52rem,92dvh);padding:0;border:1px solid var(--line);border-radius:1rem;background:var(--surface);color:var(--ink)}
+.game-player[open]{display:flex;flex-direction:column}.game-player::backdrop{background:#101827bf}.game-player header{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1rem}.game-player button{font:inherit;min-height:44px;cursor:pointer;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:0 .8rem}.game-player iframe{width:100%;flex:1;min-height:0;border:0}#games>nav{margin-top:.5rem}
+</style></head>
 <body>
 
 <nav class="nav" id="nav">
@@ -281,7 +285,7 @@ img{max-width:100%;height:auto}
   <div class="wrap">
     <div class="head">
       <h2 id="games-title">بازی‌ها و تمرین‌های کتاب</h2>
-      <p>تمرین را انتخاب کنید تا در همان بخش از کتاب که روشش را توضیح می‌دهد، انجامش دهید.</p>
+      <p>یک تمرین انتخاب کنید و در همین صفحه بازی کنید.</p>
     </div>
     <div class="game-toolbar">
       <span id="game-count" role="status">۱۰ تمرین</span>
@@ -294,30 +298,30 @@ img{max-width:100%;height:auto}
       </div>
     </div>
     <div class="game-cards">
-      <article class="game-card" data-group="زبان" style="--tint:#dced84"><div class="game-card-head"><img width="68" height="68" src="games/assets/icon-192.png" alt="" loading="lazy"><div><span>کشف در خرید</span><h3>ریز‌بین</h3></div></div><h4>تخفیف واقعی چقدر است؟</h4><p>تابلوی تخفیف، اعلان ایستگاه و پیام تغییر قرار را بخوان و از روی سرنخ تصمیم بگیر.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#read-sign" aria-label="انجام تمرین ریز‌بین">تمرین در کتاب</a><a class="chapter" href="book.html#ch-4-s-5">فصل ۴</a></div></article>
+      <article class="game-card" data-group="زبان" style="--tint:#dced84"><div class="game-card-head"><img width="68" height="68" src="games/assets/icon-192.png" alt="" loading="lazy"><div><span>کشف در خرید</span><h3>ریز‌بین</h3></div></div><h4>تخفیف واقعی چقدر است؟</h4><p>تابلوی تخفیف، اعلان ایستگاه و پیام تغییر قرار را بخوان و از روی سرنخ تصمیم بگیر.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/index.html#play/second-half" data-play="ریز‌بین" aria-label="شروع بازی ریز‌بین">شروع بازی</a><a class="chapter" href="book.html#ch-4-s-5">فصل ۴</a></div></article>
 
-      <article class="game-card" data-group="زبان" style="--tint:#ffc0a3"><div class="game-card-head"><img width="68" height="68" src="games/echo/icon-192.png" alt="" loading="lazy"><div><span>گفتار و شنیدن</span><h3>هم‌صدا</h3></div></div><h4>این جمله را مثل گوینده می‌گویی؟</h4><p>یک جملهٔ انگلیسی، فرانسوی یا آلمانی را بشنو و ضبط کن. صدای خودت را با نمونه مقایسه کن.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#shadowing" aria-label="انجام تمرین هم‌صدا">تمرین در کتاب</a><a class="chapter" href="book.html#ch-5-s-2">فصل ۵</a></div></article>
+      <article class="game-card" data-group="زبان" style="--tint:#ffc0a3"><div class="game-card-head"><img width="68" height="68" src="games/echo/icon-192.png" alt="" loading="lazy"><div><span>گفتار و شنیدن</span><h3>هم‌صدا</h3></div></div><h4>این جمله را مثل گوینده می‌گویی؟</h4><p>یک جملهٔ انگلیسی، فرانسوی یا آلمانی را بشنو و ضبط کن. صدای خودت را با نمونه مقایسه کن.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/echo/index.html" data-play="هم‌صدا" aria-label="شروع بازی هم‌صدا">شروع بازی</a><a class="chapter" href="book.html#ch-5-s-2">فصل ۵</a></div></article>
 
-      <article class="game-card" data-group="زبان" style="--tint:#cfbef5"><div class="game-card-head"><img width="68" height="68" src="games/context/icon-192.png" alt="" loading="lazy"><div><span>گفت‌وگوی تعاملی</span><h3>منظورش چی بود؟</h3></div></div><h4>از لحنش چه برداشتی می‌کنی؟</h4><p>یک جمله را در دو موقعیت بشنو و ببین جوابت مسیر گفت‌وگو را به کجا می‌برد.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#read-context" aria-label="انجام تمرین منظورش چی بود؟">تمرین در کتاب</a><a class="chapter" href="book.html#ch-6-s-3">فصل ۶</a></div></article>
+      <article class="game-card" data-group="زبان" style="--tint:#cfbef5"><div class="game-card-head"><img width="68" height="68" src="games/context/icon-192.png" alt="" loading="lazy"><div><span>گفت‌وگوی تعاملی</span><h3>منظورش چی بود؟</h3></div></div><h4>از لحنش چه برداشتی می‌کنی؟</h4><p>یک جمله را در دو موقعیت بشنو و ببین جوابت مسیر گفت‌وگو را به کجا می‌برد.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/context/index.html" data-play="منظورش چی بود؟" aria-label="شروع بازی منظورش چی بود؟">شروع بازی</a><a class="chapter" href="book.html#ch-6-s-3">فصل ۶</a></div></article>
 
-      <article class="game-card" data-group="زبان" style="--tint:#f3d582"><div class="game-card-head"><img width="68" height="68" src="games/recall/icon-192.png" alt="" loading="lazy"><div><span>مرور فاصله‌دار</span><h3>یادم بیار</h3></div></div><h4>جملهٔ دیروز هنوز یادت هست؟</h4><p>جمله‌های خودت را با یک سرنخ نگه دار و در زمان مناسب از حافظه به زبان بیاور.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#active-recall" aria-label="انجام تمرین یادم بیار">تمرین در کتاب</a><a class="chapter" href="book.html#ch-8-s-3">فصل ۸</a></div></article>
+      <article class="game-card" data-group="زبان" style="--tint:#f3d582"><div class="game-card-head"><img width="68" height="68" src="games/recall/icon-192.png" alt="" loading="lazy"><div><span>مرور فاصله‌دار</span><h3>یادم بیار</h3></div></div><h4>جملهٔ دیروز هنوز یادت هست؟</h4><p>جمله‌های خودت را با یک سرنخ نگه دار و در زمان مناسب از حافظه به زبان بیاور.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/recall/index.html" data-play="یادم بیار" aria-label="شروع بازی یادم بیار">شروع بازی</a><a class="chapter" href="book.html#ch-8-s-3">فصل ۸</a></div></article>
 
-      <article class="game-card" data-group="شطرنج" style="--tint:#a9c8f9"><div class="game-card-head"><img width="68" height="68" src="games/move/icon-192.png" alt="" loading="lazy"><div><span>شطرنج</span><h3>حرکت بعد</h3></div></div><h4>حریفت چه جوابی دارد؟</h4><p>روی صفحه حرکت کن و پیش از دیدن پاسخ، حرکت حریف را پیش‌بینی کن.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#predict-move" aria-label="انجام تمرین حرکت بعد">تمرین در کتاب</a><a class="chapter" href="book.html#ch-9-s-6">فصل ۹</a></div></article>
+      <article class="game-card" data-group="شطرنج" style="--tint:#a9c8f9"><div class="game-card-head"><img width="68" height="68" src="games/move/icon-192.png" alt="" loading="lazy"><div><span>شطرنج</span><h3>حرکت بعد</h3></div></div><h4>حریفت چه جوابی دارد؟</h4><p>روی صفحه حرکت کن و پیش از دیدن پاسخ، حرکت حریف را پیش‌بینی کن.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/move/index.html" data-play="حرکت بعد" aria-label="شروع بازی حرکت بعد">شروع بازی</a><a class="chapter" href="book.html#ch-9-s-6">فصل ۹</a></div></article>
 
-      <article class="game-card" data-group="موسیقی" style="--tint:#98dcc0"><div class="game-card-head"><img width="68" height="68" src="games/rhythm/icon-192.png" alt="" loading="lazy"><div><span>گوش و ریتم</span><h3>ضرب‌گیر</h3></div></div><h4>می‌توانی همین ریتم را بزنی؟</h4><p>ریتم را بشنو، روی صفحه ضرب بگیر و زمان ضرب‌هایت را با الگو مقایسه کن.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#repeat-rhythm" aria-label="انجام تمرین ضرب‌گیر">تمرین در کتاب</a><a class="chapter" href="book.html#ch-10-s-6">فصل ۱۰</a></div></article>
+      <article class="game-card" data-group="موسیقی" style="--tint:#98dcc0"><div class="game-card-head"><img width="68" height="68" src="games/rhythm/icon-192.png" alt="" loading="lazy"><div><span>گوش و ریتم</span><h3>ضرب‌گیر</h3></div></div><h4>می‌توانی همین ریتم را بزنی؟</h4><p>ریتم را بشنو، روی صفحه ضرب بگیر و زمان ضرب‌هایت را با الگو مقایسه کن.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/rhythm/index.html" data-play="ضرب‌گیر" aria-label="شروع بازی ضرب‌گیر">شروع بازی</a><a class="chapter" href="book.html#ch-10-s-6">فصل ۱۰</a></div></article>
 
-      <article class="game-card" data-group="تصمیم" style="--tint:#f4b8c3"><div class="game-card-head"><img width="68" height="68" src="games/forecast/icon-192.png" alt="" loading="lazy"><div><span>دفتر پیش‌بینی</span><h3>قبلش بنویس</h3></div></div><h4>حدست چقدر به واقعیت نزدیک بود؟</h4><p>حدست را پیش از شروع ثبت کن و در موعد بازبینی، آن را با نتیجهٔ واقعی بسنج.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#record-forecast" aria-label="انجام تمرین قبلش بنویس">تمرین در کتاب</a><a class="chapter" href="book.html#ch-11-s-6">فصل ۱۱</a><a class="chapter" href="book.html#review-forecast">بازبینی در فصل ۱۳</a></div></article>
+      <article class="game-card" data-group="تصمیم" style="--tint:#f4b8c3"><div class="game-card-head"><img width="68" height="68" src="games/forecast/icon-192.png" alt="" loading="lazy"><div><span>دفتر پیش‌بینی</span><h3>قبلش بنویس</h3></div></div><h4>حدست چقدر به واقعیت نزدیک بود؟</h4><p>حدست را پیش از شروع ثبت کن و در موعد بازبینی، آن را با نتیجهٔ واقعی بسنج.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/forecast/index.html?view=new" data-play="قبلش بنویس" aria-label="شروع بازی قبلش بنویس">شروع بازی</a><a class="chapter" href="book.html#ch-11-s-6">فصل ۱۱</a><a class="chapter" href="book.html#review-forecast">بازبینی در فصل ۱۳</a></div></article>
       <article class="game-card" data-group="زبان" style="--tint:#bde1d6">
         <div class="game-card-head"><img width="68" height="68" src="games/interview/icon-192.png" alt="" loading="lazy"><div><span>پاسخ به پرسش مصاحبه</span><h3>مصاحبهٔ سه‌نوبتی</h3></div></div>
-        <p>از تجربهٔ کاری خود بگویید، به دو پرسش پیگیری جواب بدهید و پاسخ‌ها را کنار یک نمونه بسنجید.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#interview">تمرین در کتاب</a><a class="chapter" href="book.html#ch-7-s-3">فصل ۷</a></div>
+        <p>از تجربهٔ کاری خود بگویید، به دو پرسش پیگیری جواب بدهید و پاسخ‌ها را کنار یک نمونه بسنجید.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/interview/index.html" data-play="مصاحبهٔ سه‌نوبتی" aria-label="شروع بازی مصاحبهٔ سه‌نوبتی">شروع بازی</a><a class="chapter" href="book.html#ch-7-s-3">فصل ۷</a></div>
       </article>
       <article class="game-card" data-group="زبان" style="--tint:#ffd7ac">
         <div class="game-card-head"><img width="68" height="68" src="games/describe/icon-192.png" alt="" loading="lazy"><div><span>توصیف یک شیء</span><h3>وقتی کلمه یادت نیست</h3></div></div>
-        <p>بدون آوردن نام انگلیسی شیء، کاربردش را توضیح دهید. دو بیان نمونه را بخوانید و با یک کارت تازه امتحان کنید.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#describe">تمرین در کتاب</a><a class="chapter" href="book.html#ch-5-s-4">فصل ۵</a></div>
+        <p>بدون آوردن نام انگلیسی شیء، کاربردش را توضیح دهید. دو بیان نمونه را بخوانید و با یک کارت تازه امتحان کنید.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/describe/index.html" data-play="وقتی کلمه یادت نیست" aria-label="شروع بازی وقتی کلمه یادت نیست">شروع بازی</a><a class="chapter" href="book.html#ch-5-s-4">فصل ۵</a></div>
       </article>
       <article class="game-card" data-group="تصمیم" style="--tint:#c2d6f1">
         <div class="game-card-head"><img width="68" height="68" src="games/report/icon-192.png" alt="" loading="lazy"><div><span>خواندن گزارش مالی</span><h3>گزارش را بخوان</h3></div></div>
-        <p>در گزارش یک شرکت فرضی، درآمد، سود خالص و تعداد سهام را پیدا کنید. سود هر سهم را حساب کنید و تغییر سود را توضیح دهید.</p><div class="game-card-actions"><a class="btn btn-primary" href="book.html#report">تمرین در کتاب</a><a class="chapter" href="book.html#ch-12-s-6">فصل ۱۲</a></div>
+        <p>در گزارش یک شرکت فرضی، درآمد، سود خالص و تعداد سهام را پیدا کنید. سود هر سهم را حساب کنید و تغییر سود را توضیح دهید.</p><div class="game-card-actions"><a class="btn btn-primary" href="games/report/index.html" data-play="گزارش را بخوان" aria-label="شروع بازی گزارش را بخوان">شروع بازی</a><a class="chapter" href="book.html#ch-12-s-6">فصل ۱۲</a></div>
       </article>
     </div>
   </div>
@@ -458,4 +462,5 @@ img{max-width:100%;height:auto}
 })();
 </script>
 
+<dialog class="game-player" aria-labelledby="playing-title"><header><strong id="playing-title"></strong><button type="button" autofocus>بستن بازی</button></header></dialog>
 </body></html>
