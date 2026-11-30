@@ -2,10 +2,10 @@
 
 const scope = self.registration.scope;
 const prefix = 'ml-reader:' + scope + ':';
-const cacheName = prefix + 'ml6-v4';
+const cacheName = prefix + 'ml6-v5';
 const startPage = new URL('index.html', scope).href;
 const readingAssets = [
-  'reader-pwa.js', 'game-player.js', 'manifest.webmanifest', 'exercises.css', 'exercises.js',
+  'icons/icon-192.png', 'reader-pwa.js', 'game-player.js', 'manifest.webmanifest', 'exercises.css', 'exercises.js',
   'workbook.js', 'games/shared/practice.js', 'games/recall/library.js',
   'games/assets/vazirmatn.woff2', 'img/doodle-books-450.webp'
 ];
