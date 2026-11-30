@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "name": "وقتی کلمه یادت نیست | هنر چندزبانگی",
+  "short_name": "وقتی کلمه یادت نیست",
+  "description": "بدون آوردن نام انگلیسی شیء، کاربردش را توضیح دهید. دو بیان نمونه را بخوانید و با یک کارت تازه امتحان کنید.",
+  "dir": "rtl",
+  "lang": "fa",
+  "display": "standalone",
+  "theme_color": "#ffd7ac",
+  "background_color": "#f8f7f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

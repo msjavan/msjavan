@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "name": "منظورش چی بود؟ | هنر چندزبانگی",
+  "short_name": "منظورش چی بود؟",
+  "description": "یک جمله را در دو موقعیت بشنو و ببین جوابت مسیر گفت‌وگو را به کجا می‌برد.",
+  "dir": "rtl",
+  "lang": "fa",
+  "display": "standalone",
+  "theme_color": "#cfbef5",
+  "background_color": "#f8f7f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

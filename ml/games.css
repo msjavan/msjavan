@@ -1,0 +1,104 @@
+.games {
+  background: var(--teal-soft);
+}
+
+.game-toolbar,
+.games .filters,
+.game-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.game-toolbar {
+  justify-content: space-between;
+  margin-block-end: 1rem;
+}
+
+#game-count,
+.game-card-head span {
+  color: var(--ink-2);
+  font-size: .875rem;
+}
+
+.games .filters button {
+  min-height: 44px;
+  padding: .35rem .9rem;
+  border: 1px solid var(--teal-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.games .filters button[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--on-fill);
+}
+
+.game-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 1rem;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.game-card-head {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+}
+
+.game-card-head img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  background: var(--tint);
+  border-radius: .85rem;
+}
+
+.game-card h3,
+.game-card h4,
+.game-card p {
+  margin: 0;
+}
+
+.game-card h3 {
+  font-size: 1.2rem;
+}
+
+.game-card p {
+  color: var(--ink-2);
+}
+
+.game-card-actions {
+  margin-block-start: auto;
+  padding-block-start: .45rem;
+}
+
+.game-card-actions a {
+  min-height: 44px;
+  font-size: .875rem;
+}
+
+.game-card-actions .chapter {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: .65rem;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "name": "قبلش بنویس | هنر چندزبانگی",
+  "short_name": "قبلش بنویس",
+  "description": "حدست را پیش از شروع ثبت کن و در موعد بازبینی، آن را با نتیجهٔ واقعی بسنج.",
+  "dir": "rtl",
+  "lang": "fa",
+  "display": "standalone",
+  "theme_color": "#f4b8c3",
+  "background_color": "#f8f7f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

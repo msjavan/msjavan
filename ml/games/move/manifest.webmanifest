@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "name": "حرکت بعد | هنر چندزبانگی",
+  "short_name": "حرکت بعد",
+  "description": "روی صفحه حرکت کن و پیش از دیدن پاسخ، حرکت حریف را پیش‌بینی کن.",
+  "dir": "rtl",
+  "lang": "fa",
+  "display": "standalone",
+  "theme_color": "#a9c8f9",
+  "background_color": "#f8f7f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

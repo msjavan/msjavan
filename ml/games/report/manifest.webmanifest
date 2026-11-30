@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "name": "گزارش را بخوان | هنر چندزبانگی",
+  "short_name": "گزارش را بخوان",
+  "description": "در گزارش یک شرکت فرضی، درآمد، سود خالص و تعداد سهام را پیدا کنید. سود هر سهم را حساب کنید و تغییر سود را توضیح دهید.",
+  "dir": "rtl",
+  "lang": "fa",
+  "display": "standalone",
+  "theme_color": "#c2d6f1",
+  "background_color": "#f8f7f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

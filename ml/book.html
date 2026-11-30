@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>هنر چندزبانگی | مطالعه کتاب</title>
+<title>هنر چندزبانگی | کتاب و تمرین‌های ML5</title>
+<meta name="theme-color" content="#0B3D5C">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="نسخه آنلاین کتاب هنر چندزبانگی: چگونه با یادگیری زبان‌ها، دنیا را متفاوت ببینیم؟ نوشته دکتر مرتضی سرگلزایی جوان">
 <meta property="og:title" content="هنر چندزبانگی">
 <meta property="og:description" content="چگونه با یادگیری زبان‌ها، دنیا را متفاوت ببینیم؟">
@@ -82,7 +87,8 @@ img{max-width:100%;height:auto}
 .ibtn:hover{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold)}
 .ibtn svg{width:18px;height:18px}
 .nav-toggle{display:none}
-@media(max-width:1023px){.nav-pills,.fsz{display:none}.nav-toggle{display:grid}.brand small{display:none}}
+.nav-actions .mobile-games{display:none}
+@media(max-width:1023px){.nav-actions .mobile-games{display:grid}.nav-pills,.fsz{display:none}.nav-toggle{display:grid}.brand small{display:none}}
 
 /* sidebar */
 .sidebar{position:fixed;top:calc(var(--nav-h) + env(safe-area-inset-top,0px));right:0;width:var(--sidebar-w);bottom:0;background:var(--surface);border-left:1px solid var(--line);overflow-y:auto;z-index:110;transition:transform .28s ease;padding-right:env(safe-area-inset-right,0px);overscroll-behavior:contain}
@@ -285,6 +291,11 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.sidebar,.nav,.btt,.progress,.search-trigger,.overlay{display:none!important}.main,.foot{margin:0!important}.chapter{break-inside:avoid-page}body{background:#fff}}
 </style>
+<link rel="stylesheet" href="exercises.css">
+<script defer src="exercises.js"></script>
+<script defer src="games/shared/practice.js"></script>
+<script defer src="games/recall/library.js"></script>
+<script defer src="workbook.js"></script>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -298,12 +309,16 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
       <a class="brand" href="#top"><span class="mark">هچ</span><span>هنر چندزبانگی<small>دکتر مرتضی سرگلزایی جوان</small></span></a>
     </div>
     <div class="nav-pills">
-      <a class="pill" href="index.html">صفحه معرفی</a>
+      <a class="pill" href="./">صفحه آغازین</a>
+      <a class="pill" href="landing.html#games">بازی‌ها و تمرین‌ها</a>
       <a class="pill" href="#chapters">فصل‌ها</a>
       <a class="pill" href="#part2-band">زبان‌های دیگر</a>
       <a class="pill" href="#appendices">پیوست‌ها</a>
     </div>
     <div class="nav-actions">
+      <a class="ibtn mobile-games" href="landing.html#games" aria-label="بازی‌ها و تمرین‌ها">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M7 12h4m-2-2v4m6-2h.01m3 0h.01"/></svg>
+      </a>
       <button class="ibtn fsz" id="fMinus" aria-label="کوچک‌کردن متن">A−</button>
       <button class="ibtn fsz" id="fPlus" aria-label="بزرگ‌کردن متن">A+</button>
       <button class="ibtn" id="searchBtn" aria-label="جستجو در کتاب">
@@ -328,7 +343,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
       <a href="#ch-1-s-2" data-id="ch-1-s-2">فرضیه ساپیر-وورف: آیا زبان ما را مجبور به فکر کردن می‌کند؟</a>
       <a href="#ch-1-s-3" data-id="ch-1-s-3">روانشناسی منِ دوم</a>
       <a href="#ch-1-s-4" data-id="ch-1-s-4">افسانه‌ی استعداد ذاتی</a>
-      <a href="#ch-1-s-5" data-id="ch-1-s-5">چندزبانگی: سپری در برابر پیری مغز</a>
+      <a href="#ch-1-s-5" data-id="ch-1-s-5">چندزبانگی و ذخیرهٔ شناختی</a>
       <a href="#ch-1-s-6" data-id="ch-1-s-6">جمع‌بندی فصل: چرا ما اینجا هستیم؟</a>
     </div></div>
     <div class="sb-ch"><a class="sb-link" href="#ch-2" data-id="ch-2"><span class="num">۰۲</span><span>مهندسی انگیزه و غلبه بر موانع ذهنی</span></a><div class="sb-sub">
@@ -520,7 +535,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">معماری ذهن چندزبانه</h2>
           <p class="ch-goal"><b>هدف فصل</b>تغییر نگرش خواننده از «یادگیری زبان به عنوان تکلیف» به «یادگیری به عنوان توسعه هویت».</p>
-          <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-1-s-1"><b>۱.۱</b>مقدمه ای در خصوص اینکه چرا و چگونه فکر می‌کنیم؟</a><a href="#ch-1-s-2"><b>۱.۲</b>فرضیه ساپیر-وورف: آیا زبان ما را مجبور به فکر کردن می‌کند؟</a><a href="#ch-1-s-3"><b>۱.۳</b>روانشناسی منِ دوم</a><a href="#ch-1-s-4"><b>۱.۴</b>افسانه‌ی استعداد ذاتی</a><a href="#ch-1-s-5"><b>۱.۵</b>چندزبانگی: سپری در برابر پیری مغز</a><a href="#ch-1-s-6"><b>۱.۶</b>جمع‌بندی فصل: چرا ما اینجا هستیم؟</a></nav>
+          <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-1-s-1"><b>۱.۱</b>مقدمه ای در خصوص اینکه چرا و چگونه فکر می‌کنیم؟</a><a href="#ch-1-s-2"><b>۱.۲</b>فرضیه ساپیر-وورف: آیا زبان ما را مجبور به فکر کردن می‌کند؟</a><a href="#ch-1-s-3"><b>۱.۳</b>روانشناسی منِ دوم</a><a href="#ch-1-s-4"><b>۱.۴</b>افسانه‌ی استعداد ذاتی</a><a href="#ch-1-s-5"><b>۱.۵</b>چندزبانگی و ذخیرهٔ شناختی</a><a href="#ch-1-s-6"><b>۱.۶</b>جمع‌بندی فصل: چرا ما اینجا هستیم؟</a></nav>
         </div>
         <figure class="ch-art"><img src="img/fig-01.webp" width="439" height="360" alt="" loading="lazy" decoding="async"></figure>
       </header>
@@ -549,9 +564,9 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
         <h3 class="sec-title"><span class="sec-n">۱.۴</span><span class="sec-t">افسانه‌ی استعداد ذاتی</span><a class="anchor-link" href="#ch-1-s-4" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-1-s-4" data-title="معماری ذهن چندزبانه · افسانه‌ی استعداد ذاتی" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
         <div class="content"><p>یکی از بزرگ‌ترین موانع یادگیری، باور به این است که «من استعداد زبان ندارم» یا «مغزم دیگر یاد نمی‌گیرد». این یک دروغ بزرگ است. مغز انسان در هر سنی قابلیت تغییر و رشد دارد. وقتی شما کلمات جدید یاد می‌گیرید و جملات جدید می‌سازید، اتصالات جدیدی بین نورون‌های مغزتان ایجاد می‌شود. این فرآیند، دقیقاً مانند ورزش دادن به عضلات بدن است.</p><p>شاید کودکان زودتر زبان یاد بگیرند، اما بزرگسالان هوشمندانه‌تر یاد می‌گیرند. بزرگسالان «درک مفهومی» دارند. آن‌ها می‌توانند ساختارهای پیچیده گرامری را با منطق درک کنند، الگوها را پیدا کنند و از تجربیات قبلی خود استفاده کنند. برای مثال یک کودک برای یادگیری فعل گذشته، هزاران بار باید بشنود. اما یک بزرگسال با دانستن الگوی «ed» در انگلیسی، می‌تواند در چند دقیقه صدها کلمه جدید را به درستی صرف کند. بنابراین شما «استعداد» لازم را دارید. شما فقط نیاز به «مهندسی معکوس» یادگیری دارید. به جای حفظ کردن طوطی‌وار، باید بفهمید که مغزتان چگونه کار می‌کند و از آن به نفع خود استفاده کنید.</p></div>
       </div>
-      <div class="sec" id="ch-1-s-5" data-title="چندزبانگی: سپری در برابر پیری مغز">
-        <h3 class="sec-title"><span class="sec-n">۱.۵</span><span class="sec-t">چندزبانگی: سپری در برابر پیری مغز</span><a class="anchor-link" href="#ch-1-s-5" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-1-s-5" data-title="معماری ذهن چندزبانه · چندزبانگی: سپری در برابر پیری مغز" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
-        <div class="content"><p>بیایید از جنبه‌های عاطفی و فرهنگی عبور کنیم و به یک حقیقت علمی و ترسناک اشاره کنیم: <strong>زوال عقل</strong>. تحقیقات گسترده در دانشگاه تورنتو و سایر مراکز معتبر نشان داده‌اند که افراد چندزبانه، به طور متوسط ۴ تا ۵ سال دیرتر از افراد تک‌زبانه مبتلا به آلزایمر و زوال عقل می‌شوند. چون ذهن چندزبانه همیشه در حال «تمرین» است. وقتی شما فارسی صحبت می‌کنید، زبان انگلیسی شما هم فعال است و باید سرکوب شود تا تداخل ایجاد نکند. این رقابت مداوم بین زبان‌ها، مثل یک «ورزش سنگین» برای مغز است که ذخیره شناختی<sup aria-label="معادل انگلیسی: Cognitive Reserve" class="fn" data-n="3" data-note="Cognitive Reserve" role="button" tabindex="0">۳</sup> شما را افزایش می‌دهد. بنابراین یادگیری زبان، سرمایه‌گذاری مستقیم روی سلامت مغز شما در آینده است.</p><figure class="info"><img alt="اینفوگرافیک: شکل ۱: چگونه یادگیری زبان جدید، اتصالات مغزی (سیناپس | Synapses) جدید ایجاد میکند." data-zoom="1" decoding="async" height="768" loading="lazy" src="img/fig-03.webp" width="1400"/><figcaption>شکل ۱: چگونه یادگیری زبان جدید، اتصالات مغزی (سیناپس | Synapses) جدید ایجاد میکند.</figcaption></figure><figure class="info strip"><img alt="نکته پایانی اینفوگرافیک چندزبانگی: سپری در برابر پیری مغز" data-zoom="1" decoding="async" height="124" loading="lazy" src="img/fig-02.webp" width="1400"/></figure></div>
+      <div class="sec" id="ch-1-s-5" data-title="چندزبانگی و ذخیرهٔ شناختی">
+        <h3 class="sec-title"><span class="sec-n">۱.۵</span><span class="sec-t">چندزبانگی و ذخیرهٔ شناختی</span><a class="anchor-link" href="#ch-1-s-5" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-1-s-5" data-title="معماری ذهن چندزبانه · چندزبانگی و ذخیرهٔ شناختی" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
+        <div class="content"><p>در پژوهشی در تورنتو، پروندهٔ ۲۱۱ بیمار با تشخیص احتمالی آلزایمر بررسی شد. در این گروه، بیماران دوزبانه زمان آغاز علائم را به‌طور میانگین ۵٫۱ سال دیرتر گزارش کردند و ۴٫۳ سال دیرتر تشخیص گرفتند. پژوهشگران برای توضیح این تفاوت به نقش احتمالی ذخیرهٔ شناختی<sup aria-label="معادل انگلیسی: Cognitive Reserve" class="fn" data-n="3" data-note="Cognitive Reserve" role="button" tabindex="0">۳</sup> اشاره کردند. مطالعهٔ پرونده‌های بیماران دربارهٔ زمان بروز علائم اطلاعات می‌دهد؛ برای سنجش تأثیر یادگیری یک زبان تازه بر احتمال ابتلا به پژوهش‌های دیگری نیاز است. <a href="https://pubmed.ncbi.nlm.nih.gov/21060095/">پژوهش کریک، بیالیستوک و فریدمن (۲۰۱۰)</a></p><figure class="info"><img alt="اینفوگرافیک: شکل ۱: چگونه یادگیری زبان جدید، اتصالات مغزی (سیناپس | Synapses) جدید ایجاد میکند." data-zoom="1" decoding="async" height="768" loading="lazy" src="img/fig-03.webp" width="1400"/><figcaption>شکل ۱: چگونه یادگیری زبان جدید، اتصالات مغزی (سیناپس | Synapses) جدید ایجاد میکند.</figcaption></figure><figure class="info strip"><img alt="نکته پایانی اینفوگرافیک چندزبانگی و ذخیرهٔ شناختی" data-zoom="1" decoding="async" height="124" loading="lazy" src="img/fig-02.webp" width="1400"/></figure></div>
       </div>
       <div class="sec" id="ch-1-s-6" data-title="جمع‌بندی فصل: چرا ما اینجا هستیم؟">
         <h3 class="sec-title"><span class="sec-n">۱.۶</span><span class="sec-t">جمع‌بندی فصل: چرا ما اینجا هستیم؟</span><a class="anchor-link" href="#ch-1-s-6" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-1-s-6" data-title="معماری ذهن چندزبانه · جمع‌بندی فصل: چرا ما اینجا هستیم؟" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -559,7 +574,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p>زبان، عدسی دید ما به جهان است.</p></li>
 <li><p>هر زبان، یک «منِ جدید» را در ما زنده می‌کند.</p></li>
 <li><p>استعداد ذاتی وجود ندارد؛ فقط تمرین آگاهانه وجود دارد.</p></li>
-<li><p>چندزبانگی، سالم‌ترین ورزش برای مغز است.</p></li>
+<li><p>یادگیری زبان فرصتی برای تمرین توجه، یادآوری و بیان یک مفهوم به شیوه‌های گوناگون است.</p></li>
 </ol><p>پس از امروز، دیگر زبان را به عنوان یک «تکلیف» نبینید. آن را به عنوان یک هنر ببینید. هنری که به شما اجازه می‌دهد همزمان در چندین دنیا زندگی کنید، همزمان با چندین شخصیت باشید و همزمان چندین بار زندگی کنید. در فصل بعد، یاد می‌گیریم که چگونه این انگیزه عمیق را به یک موتور محرک پایدار تبدیل کنیم و بر ترس‌ها و موانع ذهنی غلبه کنیم.</p></div>
       </div>
       <details class="notes"><summary>معادل‌های انگلیسی اصطلاحات این بخش (۳)</summary><ol>
@@ -745,6 +760,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">هنر ورود به جریان بدون سفر خارجی</h2>
           <p class="ch-goal"><b>هدف فصل</b>خلق محیط زبانی در خانه و محیط شخصی.</p>
+          <p><a class="exercise-jump" href="#read-sign">تمرین این فصل · ریز‌بین</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-4-s-1"><b>۴.۱</b>چگونه مغز خود را در زبان هدف غرق کنیم؟</a><a href="#ch-4-s-2"><b>۴.۲</b>قانون ۸۰/۲۰ در ورودی‌های زبانی</a><a href="#ch-4-s-3"><b>۴.۳</b>تماشای فیلم و سریال با هوشمندی</a><a href="#ch-4-s-4"><b>۴.۴</b>گوش دادن فعال: پادکست به عنوان همدم روزانه</a><a href="#ch-4-s-5"><b>۴.۵</b>خواندن با لذت: عبور از کتاب‌های درسی</a><a href="#ch-4-s-6"><b>۴.۶</b>غوطه‌وری دیجیتال: تغییر محیط زندگی</a><a href="#ch-4-s-7"><b>۴.۷</b>جمع‌بندی فصل: غرق شوید، شنا نکنید!</a></nav>
         </div>
         <figure class="ch-art"><img src="img/fig-11.webp" width="456" height="361" alt="" loading="lazy" decoding="async"></figure>
@@ -824,6 +840,23 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p>خبرگزاری‌های ساده: سایت‌هایی مثل <em>News in Levels</em> اخبار را در سه سطح سختی ارائه می‌دهند.</p></li>
 <li><p>ویکی‌پدیا: مقالات ویکی‌پدیا به زبان‌های مختلف، زبانی استاندارد و ساختاریافته دارند.</p></li>
 </ul></div>
+        <section class="exercise" id="read-sign" aria-labelledby="read-sign-title">
+          <header class="exercise-head">
+            <p class="exercise-label">تمرین تعاملی · ریز‌بین</p>
+            <h4 id="read-sign-title">شرط تخفیف را از روی تابلو بخوانید</h4>
+          </header>
+          <p>روش چشم‌گردانی و کاوش را روی یک تابلوی خرید امتحان کنید. اول پیام کلی را حدس بزنید، سپس کلمه‌ای را پیدا کنید که تعیین می‌کند کدام کالا تخفیف دارد.</p>
+          <div class="exercise-actions">
+            <button type="button" class="exercise-button" data-exercise-toggle aria-expanded="false" aria-controls="read-sign-panel" hidden>شروع تمرین</button>
+            <a class="exercise-link" data-exercise-app href="games/index.html#play/second-half">صفحهٔ مستقلِ ریز‌بین</a>
+          </div>
+          <div class="exercise-panel" id="read-sign-panel" hidden>
+            <p class="exercise-status" role="status"></p>
+            <div class="exercise-player"></div>
+            <p class="exercise-reflection"><strong>پس از تمرین</strong> کدام کلمه حدس شما را تأیید یا اصلاح کرد؟ همان سرنخ را در تابلوی بعدی هم جست‌وجو کنید.</p>
+            <button type="button" class="exercise-button exercise-continue" data-exercise-continue>بستن تمرین و ادامهٔ مطالعه</button>
+          </div>
+        </section>
       </div>
       <div class="sec" id="ch-4-s-6" data-title="غوطه‌وری دیجیتال: تغییر محیط زندگی">
         <h3 class="sec-title"><span class="sec-n">۴.۶</span><span class="sec-t">غوطه‌وری دیجیتال: تغییر محیط زندگی</span><a class="anchor-link" href="#ch-4-s-6" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-4-s-6" data-title="هنر ورود به جریان بدون سفر خارجی · غوطه‌وری دیجیتال: تغییر محیط زندگی" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -865,6 +898,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">خروجی هنرمندانه: صحبت کردن و نوشتن</h2>
           <p class="ch-goal"><b>هدف فصل</b>تبدیل ورودی‌های خام به خروجی‌های روان و طبیعی.</p>
+          <p><a class="exercise-jump" href="#shadowing">تمرین این فصل · هم‌صدا</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-5-s-1"><b>۵.۱</b>چگونه با اعتماد به نفس حرف بزنیم؟</a><a href="#ch-5-s-2"><b>۵.۲</b>تکنیک سایه‌خوانی</a><a href="#ch-5-s-3"><b>۵.۳</b>صحبت با خود: قوی‌ترین و کم‌هزینه‌ترین ابزار تمرین</a><a href="#ch-5-s-4"><b>۵.۴</b>نوشتن خلاقانه: از جملات کوتاه تا داستان‌نویسی</a><a href="#ch-5-s-5"><b>۵.۵</b>یافتن شریک گفتگو: هنر ارتباط انسانی</a><a href="#ch-5-s-6"><b>۵.۶</b>غلبه بر ترس از اشتباه</a><a href="#ch-5-s-7"><b>۵.۷</b>جمع‌بندی فصل ۵</a></nav>
         </div>
         <figure class="ch-art"><img src="img/fig-17.webp" width="461" height="497" alt="" loading="lazy" decoding="async"></figure>
@@ -881,6 +915,23 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p><strong>پخش و همزمان تکرار (بدون مکث):</strong> فایل را پخش کنید. به محض شروع گوینده، شما هم با تأخیر بسیار کم (نیم ثانیه) شروع به تکرار جملات کنید.</p></li>
 <li><p><strong>تکرار:</strong> این کار را برای همان قطعه ۱۰ تا ۲۰ بار تکرار کنید تا دهان و گلویتان به شکل صحیح کلمات عادت کند.</p></li>
 </ol><p class="callout tip"><strong>نکته کلیدی:</strong> سعی نکنید معنی را بفهمید. فقط سعی کنید <strong>ریتم، لحن، سرعت و احساسات</strong> گوینده را تقلید کنید. تصور کنید شما یک بازیگر هستید که دیالوگ را برای دوبله بازی می‌کنید. اگر گوینده با تعجب گفت، شما هم با تعجب بگویید. اگر گوینده مکث کرد، شما هم مکث کنید. <strong>این کار معجزه می‌کند!</strong> چون زبان فقط فکر کردن در مغز نیست، یک عمل فیزیکی است. ماهیچه‌های زبان، لب‌ها و فک شما باید یاد بگیرند حرکات جدیدی انجام دهند. سایه‌خوانی، این ماهیچه‌ها را ورزش می‌دهد.</p></div>
+        <section class="exercise" id="shadowing" aria-labelledby="shadowing-title">
+          <header class="exercise-head">
+            <p class="exercise-label">تمرین تعاملی · هم‌صدا</p>
+            <h4 id="shadowing-title">ریتم و مکث گوینده را تقلید کنید</h4>
+          </header>
+          <p>یک جمله را گوش کنید و در پخش دوم همراه گوینده تکرار کنید. سپس صدای خودتان را ضبط کنید و نمونه و ضبط را پشت‌سرهم بشنوید.</p>
+          <div class="exercise-actions">
+            <button type="button" class="exercise-button" data-exercise-toggle aria-expanded="false" aria-controls="shadowing-panel" hidden>شروع تمرین</button>
+            <a class="exercise-link" data-exercise-app href="games/echo/index.html">صفحهٔ مستقلِ هم‌صدا</a>
+          </div>
+          <div class="exercise-panel" id="shadowing-panel" hidden>
+            <p class="exercise-status" role="status"></p>
+            <div class="exercise-player"></div>
+            <p class="exercise-reflection"><strong>پس از تمرین</strong> یک تفاوت در مکث یا تأکید پیدا کنید و در اجرای بعدی فقط همان را تغییر دهید.</p>
+            <button type="button" class="exercise-button exercise-continue" data-exercise-continue>بستن تمرین و ادامهٔ مطالعه</button>
+          </div>
+        </section>
       </div>
       <div class="sec" id="ch-5-s-3" data-title="صحبت با خود: قوی‌ترین و کم‌هزینه‌ترین ابزار تمرین">
         <h3 class="sec-title"><span class="sec-n">۵.۳</span><span class="sec-t">صحبت با خود: قوی‌ترین و کم‌هزینه‌ترین ابزار تمرین</span><a class="anchor-link" href="#ch-5-s-3" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-5-s-3" data-title="خروجی هنرمندانه: صحبت کردن و نوشتن · صحبت با خود: قوی‌ترین و کم‌هزینه‌ترین ابزار تمرین" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -905,6 +956,23 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p><em>مثال:</em> نمی‌دانید کلمه چتر (Umbrella) را بگویید؟ بگویید: <em>"The thing that protects us from rain."</em></p></li>
 <li><p>این تکنیک، شما را از وابستگی به دیکشنری نجات می‌دهد و خلاقیت زبانی شما را تقویت می‌کند.</p></li>
 </ul><figure class="info"><img alt="اینفوگرافیک: شکل ۱۰: نوشتن ورزشی برای ذهن است. نوشتن به شما زمان میدهد که فکر کنید، ساختار جملات را تنظیم کنید و اشتباهاتتان را ببینید" data-zoom="1" decoding="async" height="934" loading="lazy" src="img/fig-18.webp" width="1400"/><figcaption>شکل ۱۰: نوشتن ورزشی برای ذهن است. نوشتن به شما زمان میدهد که فکر کنید، ساختار جملات را تنظیم کنید و اشتباهاتتان را ببینید</figcaption></figure></div>
+        <section aria-labelledby="describe-title" class="exercise" id="describe">
+<header class="exercise-head">
+<p class="exercise-label">تمرین تعاملی · وقتی کلمه یادت نیست</p>
+<h4 id="describe-title">توصیف یک شیء</h4>
+</header>
+<p>بدون آوردن نام انگلیسی شیء، کاربردش را توضیح دهید. دو بیان نمونه را بخوانید و با یک کارت تازه امتحان کنید.</p>
+<div class="exercise-actions">
+<button aria-controls="describe-panel" aria-expanded="false" class="exercise-button" data-exercise-toggle="" hidden="" type="button">شروع تمرین</button>
+<a class="exercise-link" data-exercise-app="" href="games/describe/index.html">صفحهٔ مستقلِ وقتی کلمه یادت نیست</a>
+</div>
+<div class="exercise-panel" hidden="" id="describe-panel">
+<p class="exercise-status" role="status"></p>
+<div class="exercise-player"></div>
+<p class="exercise-reflection"><strong>پس از تمرین</strong> کدام ویژگی به شنونده کمک می‌کند شیء را از چیزهای شبیه آن تشخیص دهد؟</p>
+<button class="exercise-button exercise-continue" data-exercise-continue="" type="button">بستن تمرین و ادامهٔ مطالعه</button>
+</div>
+</section>
       </div>
       <div class="sec" id="ch-5-s-5" data-title="یافتن شریک گفتگو: هنر ارتباط انسانی">
         <h3 class="sec-title"><span class="sec-n">۵.۵</span><span class="sec-t">یافتن شریک گفتگو: هنر ارتباط انسانی</span><a class="anchor-link" href="#ch-5-s-5" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-5-s-5" data-title="خروجی هنرمندانه: صحبت کردن و نوشتن · یافتن شریک گفتگو: هنر ارتباط انسانی" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -966,6 +1034,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">فرهنگ‌شناسی زبانی: کلید درک عمیق</h2>
           <p class="ch-goal"><b>هدف فصل</b>درک لایه‌های پنهان زبان و پرهیز از ترجمه‌های تحت‌اللفظی.</p>
+          <p><a class="exercise-jump" href="#read-context">تمرین این فصل · منظورش چی بود؟</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-6-s-1"><b>۶.۱</b>چرا ترجمه واژه‌به‌واژه شکست می‌خورد؟</a><a href="#ch-6-s-2"><b>۶.۲</b>اصطلاحات و کنایه‌ها: تصاویر ذهنی زبان‌ها</a><a href="#ch-6-s-3"><b>۶.۳</b>ادب و سلسله‌مراتب</a><a href="#ch-6-s-4"><b>۶.۴</b>زبان بدن و سکوت</a><a href="#ch-6-s-5"><b>۶.۵</b>مطالعه‌ی تاریخ و ادبیات کوتاه</a><a href="#ch-6-s-6"><b>۶.۶</b>جمع‌بندی فصل: از مترجم به مفسر تبدیل شوید</a></nav>
         </div>
         <figure class="ch-art"><img src="img/fig-21.webp" width="456" height="361" alt="" loading="lazy" decoding="async"></figure>
@@ -1018,29 +1087,27 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
       </div>
       <div class="sec" id="ch-6-s-3" data-title="ادب و سلسله‌مراتب">
         <h3 class="sec-title"><span class="sec-n">۶.۳</span><span class="sec-t">ادب و سلسله‌مراتب</span><a class="anchor-link" href="#ch-6-s-3" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-6-s-3" data-title="فرهنگ‌شناسی زبانی: کلید درک عمیق · ادب و سلسله‌مراتب" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
-        <div class="content"><p>در برخی فرهنگ‌ها، ادب یک انتخاب شخصی نیست، بلکه یک الزام گرامری است.</p><ul>
-<li><p>فرانسه (Tu vs. Vous):</p>
-<ul>
-<li><p>در فرانسوی، تفاوت بین «Tu» (تو) و «Vous» (شما) فقط یک تفاوت گرامری نیست؛ مرز باریکی بین صمیمیت و رسمیت است.</p></li>
-<li><p>استفاده از «Tu» با کسی که تازه آشنا شده‌اید یا مافوقتان است، بی‌ادبی محض تلقی می‌شود. یادگیری زمان دقیق استفاده از «Vous»، بخشی از ادب فرانسوی است.</p></li>
-<li><p><em>نکته فرهنگی:</em> فرانسوی‌ها به «مرزهای شخصی» و «رسمیت اولیه» اهمیت زیادی می‌دهند.</p></li>
-</ul></li>
-<li><p>ژاپنی و کره‌ای( Endings و ضمایر):</p>
-<ul>
-<li><p>در این زبان‌ها، پایان جملات (<em>-yo, -nim, -kun</em>) و انتخاب ضمیر، نشان‌دهنده‌ی فاصله‌ی اجتماعی است.</p></li>
-<li><p>شما نمی‌توانید با رئیس خود به سبک دوستانتان صحبت کنید، حتی اگر زبانتان عالی باشد. ساختار جملات تغییر می‌کند تا احترام را نشان دهد.</p></li>
-<li><p><em>نکته فرهنگی:</em> در ژاپن، «کم حرف زدن» و «گوش دادن فعال» نشانه‌ی ادب است. قطع کردن حرف دیگران بی‌احترامی است.</p></li>
-</ul></li>
-<li><p>ایرانی (تعریف تعارف):</p>
-<ul>
-<li><p>ما در فارسی استاد «تعریف و تمجید» و «تعارف» هستیم. مثلاً وقتی می‌گوییم «چای می‌خوری؟» ممکن است منظورمان دعوت صمیمانه باشد، نه پرسش واقعی.</p></li>
-<li><p>وقتی به زبان خارجی (مثلاً آلمانی) صحبت می‌کنید، باید یاد بگیرید که آلمانی‌ها مستقیم‌تر هستند. پرسش مستقیم «آیا می‌خواهید چای بخورید؟» یک سوال واقعی است، نه یک تعارف.</p></li>
-</ul></li>
-</ul><p>نکته کلیدی: ادب در هر فرهنگ متفاوت تعریف می‌شود.</p><ul>
-<li><p>در آلمان: ادب یعنی وقت طرف مقابل را نگیرید، مستقیم و شفاف حرف بزنید و به قول خود پایبند باشید.</p></li>
-<li><p>در ژاپن: ادب یعنی غیرمستقیم صحبت کنید تا به طرف مقابل آسیب نرسانید.</p></li>
-<li><p>در ایالات متحده: ادب یعنی صمیمی، پرانرژی و مثبت باشید.</p></li>
-</ul></div>
+        <div class="content"><p>برای انتخاب لحن به رابطه، محیط و پاسخ مخاطب توجه کنید. یک عبارت در دو دیدار می‌تواند دو برداشت متفاوت ایجاد کند.</p>
+<h4 class="lead-in">دو دعوت در یک شهر</h4><p>در یک کافه در برلین، دوست قدیمی‌تان هنگام خداحافظی می‌گوید <bdi lang="de">Komm doch mal vorbei!</bdi> و بلافاصله برای شنبه ساعت پنج پیشنهاد می‌دهد. زمان مشخص به شما سرنخ می‌دهد که دعوت را پیگیری کنید.</p>
+<p>در همان شهر، همکار تازه‌ای پس از جلسه عبارت مشابهی می‌گوید، کت خود را برمی‌دارد و زمان خاصی پیشنهاد نمی‌دهد. می‌توانید دوستانه تشکر کنید و بعداً دربارهٔ زمان بپرسید. جمله به‌تنهایی قصد او را قطعی نمی‌کند.</p>
+<p>در فرانسوی هم انتخاب <bdi lang="fr">tu</bdi> یا <bdi lang="fr">vous</bdi> به رابطه بستگی دارد. اگر در یک دیدار کاری مردد شدید، با شکل رسمی آغاز کنید و ببینید مخاطب چگونه خودش را معرفی می‌کند یا چه شکلی را پیشنهاد می‌دهد.</p></div>
+        <section class="exercise" id="read-context" aria-labelledby="read-context-title">
+          <header class="exercise-head">
+            <p class="exercise-label">تمرین تعاملی · منظورش چی بود؟</p>
+            <h4 id="read-context-title">یک جمله را در دو موقعیت بشنوید</h4>
+          </header>
+          <p>به رابطهٔ گوینده‌ها، لحن و موقعیت دقت کنید. پاسخ خودتان را انتخاب کنید و پیامدش را در هر دو موقعیت ببینید.</p>
+          <div class="exercise-actions">
+            <button type="button" class="exercise-button" data-exercise-toggle aria-expanded="false" aria-controls="read-context-panel" hidden>شروع تمرین</button>
+            <a class="exercise-link" data-exercise-app href="games/context/index.html">صفحهٔ مستقلِ منظورش چی بود؟</a>
+          </div>
+          <div class="exercise-panel" id="read-context-panel" hidden>
+            <p class="exercise-status" role="status"></p>
+            <div class="exercise-player"></div>
+            <p class="exercise-reflection"><strong>پس از تمرین</strong> کدام نشانه باعث شد همان عبارت را در موقعیت دوم طور دیگری بفهمید؟</p>
+            <button type="button" class="exercise-button exercise-continue" data-exercise-continue>بستن تمرین و ادامهٔ مطالعه</button>
+          </div>
+        </section>
       </div>
       <div class="sec" id="ch-6-s-4" data-title="زبان بدن و سکوت">
         <h3 class="sec-title"><span class="sec-n">۶.۴</span><span class="sec-t">زبان بدن و سکوت</span><a class="anchor-link" href="#ch-6-s-4" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-6-s-4" data-title="فرهنگ‌شناسی زبانی: کلید درک عمیق · زبان بدن و سکوت" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -1095,6 +1162,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">چندزبانگی در بازار کار و زندگی حرفه‌ای</h2>
           <p class="ch-goal"><b>هدف فصل</b>تجاری‌سازی مهارت و ارائه ارزش افزوده به خوانندگان متخصص.</p>
+          <p><a class="exercise-jump" href="#interview">تمرین این فصل · مصاحبهٔ سه‌نوبتی</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-7-s-1"><b>۷.۱</b>چگونه زبان را به اهرم قدرت شغلی تبدیل کنیم؟</a><a href="#ch-7-s-2"><b>۷.۲</b>رزومه‌ی چندزبان: چگونه مهارت زبانی را به «امتیاز» تبدیل کنیم؟</a><a href="#ch-7-s-3"><b>۷.۳</b>مصاحبه‌های شغلی بین‌المللی</a><a href="#ch-7-s-4"><b>۷.۴</b>مذاکرات بین‌المللی</a><a href="#ch-7-s-5"><b>۷.۵</b>مسیرهای شغلی جدید: وقتی زبان، شغل می‌شود</a><a href="#ch-7-s-6"><b>۷.۶</b>شبکه‌سازی جهانی</a><a href="#ch-7-s-7"><b>۷.۷</b>جمع‌بندی فصل: زبان، سرمایه‌گذاری است، نه هزینه</a></nav>
         </div>
         <figure class="ch-art"><img src="img/fig-24.webp" width="456" height="360" alt="" loading="lazy" decoding="async"></figure>
@@ -1132,6 +1200,23 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 </ul></li>
 <li><p><strong>مدیریت اشتباهات در لحظه</strong>: اگر کلمه‌ای را فراموش کردید، نترسید. بگویید: <em>«</em><em>How do you say [کلمه فارسی] in English»</em> یا از کلمات جایگزین استفاده کنید. مصاحبه‌کننده به دنبال «کمال‌گرایی» نیست، به دنبال «توانایی ارتباط» است.</p></li>
 </ol><figure class="info"><img alt="اینفوگرافیک: شکل ۱۶: مصاحبه های شغلی" data-zoom="1" decoding="async" height="706" loading="lazy" src="img/fig-26.webp" width="1400"/><figcaption>شکل ۱۶: مصاحبه های شغلی</figcaption></figure></div>
+        <section aria-labelledby="interview-title" class="exercise" id="interview">
+<header class="exercise-head">
+<p class="exercise-label">تمرین تعاملی · مصاحبهٔ سه‌نوبتی</p>
+<h4 id="interview-title">پاسخ به پرسش مصاحبه</h4>
+</header>
+<p>از تجربهٔ کاری خود بگویید، به دو پرسش پیگیری جواب بدهید و پاسخ‌ها را کنار یک نمونه بسنجید.</p>
+<div class="exercise-actions">
+<button aria-controls="interview-panel" aria-expanded="false" class="exercise-button" data-exercise-toggle="" hidden="" type="button">شروع تمرین</button>
+<a class="exercise-link" data-exercise-app="" href="games/interview/index.html">صفحهٔ مستقلِ مصاحبهٔ سه‌نوبتی</a>
+</div>
+<div class="exercise-panel" hidden="" id="interview-panel">
+<p class="exercise-status" role="status"></p>
+<div class="exercise-player"></div>
+<p class="exercise-reflection"><strong>پس از تمرین</strong> آیا از پاسخ شما معلوم است خودتان چه کردید و نتیجه چه شد؟</p>
+<button class="exercise-button exercise-continue" data-exercise-continue="" type="button">بستن تمرین و ادامهٔ مطالعه</button>
+</div>
+</section>
       </div>
       <div class="sec" id="ch-7-s-4" data-title="مذاکرات بین‌المللی">
         <h3 class="sec-title"><span class="sec-n">۷.۴</span><span class="sec-t">مذاکرات بین‌المللی</span><a class="anchor-link" href="#ch-7-s-4" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-7-s-4" data-title="چندزبانگی در بازار کار و زندگی حرفه‌ای · مذاکرات بین‌المللی" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -1191,6 +1276,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">مسیر همیشگی: حفظ و تثبیت</h2>
           <p class="ch-goal"><b>هدف فصل</b>جلوگیری از فراموشی و تبدیل شدن به یک چندزبان واقعی.</p>
+          <p><a class="exercise-jump" href="#active-recall">تمرین این فصل · یادم بیار</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-8-s-1"><b>۸.۱</b>چگونه زبان را برای همیشه در ذهن خود نگه داریم؟</a><a href="#ch-8-s-2"><b>۸.۲</b>تله‌ی سکون زبانی</a><a href="#ch-8-s-3"><b>۸.۳</b>استراتژی‌های مرور منظم: سیستم تکرار فاصله‌دار (SRS) شخصی</a><a href="#ch-8-s-4"><b>۸.۴</b>یادگیری زبان‌های سخت‌تر در آینده</a><a href="#ch-8-s-5"><b>۸.۵</b>یک روز در زندگی یک چندزبان واقعی</a><a href="#ch-8-s-6"><b>۸.۶</b>جمع‌بندی فصل: سفر بی‌پایان</a></nav>
         </div>
         <figure class="ch-art"><img src="img/fig-30.webp" width="461" height="497" alt="" loading="lazy" decoding="async"></figure>
@@ -1216,8 +1302,25 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p><strong>روز ۹۰:</strong> مرور چهارم (ثبات نهایی).</p></li>
 </ul><p class="callout tech"><strong>تکنیک مرور فعال</strong><sup aria-label="معادل انگلیسی: Active Recall" class="fn" data-n="45" data-note="Active Recall" role="button" tabindex="0">۴۵</sup><strong>:</strong></p><p>این تکنیک بسیار مفید است و به شما کمک می‌کند تا به جای اینکه دوباره متن را بخوانید، سعی کنید اطلاعات را از حافظه بیرون بکشید:</p><ul>
 <li><p><em>مثال:</em> به جای خواندن معنی کلمه <em>"Resilient"</em>، به خودتان بگویید: «این کلمه یعنی چه؟» و سپس جواب را چک کنید.</p></li>
-<li><p>تلاشِ مغز برای یادآوری، قدرت حافظه را ۳ برابر می‌کند.</p></li>
+<li><p>بعد از حدس زدن، پاسخ را بررسی کنید و چند روز بعد با همان سرنخ دوباره خودتان را بیازمایید.</p></li>
 </ul></div>
+        <section class="exercise" id="active-recall" aria-labelledby="active-recall-title">
+          <header class="exercise-head">
+            <p class="exercise-label">تمرین تعاملی · یادم بیار</p>
+            <h4 id="active-recall-title">جمله را پیش از دیدن پاسخ به یاد بیاورید</h4>
+          </header>
+          <p>یک کارت نمونه را امتحان کنید یا موقعیت واقعی خودتان را روی کارت بنویسید. در «مرور امروز» اول جمله را بلند بگویید و بعد پاسخ را ببینید.</p>
+          <div class="exercise-actions">
+            <button type="button" class="exercise-button" data-exercise-toggle aria-expanded="false" aria-controls="active-recall-panel" hidden>شروع تمرین</button>
+            <a class="exercise-link" data-exercise-app href="games/recall/index.html">صفحهٔ مستقلِ یادم بیار</a>
+          </div>
+          <div class="exercise-panel" id="active-recall-panel" hidden>
+            <p class="exercise-status" role="status"></p>
+            <div class="exercise-player"></div>
+            <p class="exercise-reflection"><strong>پس از تمرین</strong> زمان مرور بعدی را بر اساس سختیِ یادآوری انتخاب کنید. در مرور بعد باز هم اول از حافظه جواب بدهید.</p>
+            <button type="button" class="exercise-button exercise-continue" data-exercise-continue>بستن تمرین و ادامهٔ مطالعه</button>
+          </div>
+        </section>
       </div>
       <div class="sec" id="ch-8-s-4" data-title="یادگیری زبان‌های سخت‌تر در آینده">
         <h3 class="sec-title"><span class="sec-n">۸.۴</span><span class="sec-t">یادگیری زبان‌های سخت‌تر در آینده</span><a class="anchor-link" href="#ch-8-s-4" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-8-s-4" data-title="مسیر همیشگی: حفظ و تثبیت · یادگیری زبان‌های سخت‌تر در آینده" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -1294,6 +1397,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">زبان شطرنج: وقتی هر حرکت یک جمله است</h2>
           <p class="ch-goal"><b>هدف فصل</b>یادگیری شطرنج به‌عنوان یک زبان تازه، با همان اصولی که برای زبان‌های طبیعی آموختیم.</p>
+          <p><a class="exercise-jump" href="#predict-move">تمرین این فصل · حرکت بعد</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-9-s-1"><b>۹.۱</b>چرا شطرنج یک زبان است؟</a><a href="#ch-9-s-2"><b>۹.۲</b>واژگان: خانه‌ها، مهره‌ها و الگوها</a><a href="#ch-9-s-3"><b>۹.۳</b>دستور: اصول، نه حفظیات</a><a href="#ch-9-s-4"><b>۹.۴</b>لهجه‌ها و فرهنگ: سبک‌ها و ریشه‌ها</a><a href="#ch-9-s-5"><b>۹.۵</b>غوطه‌وری بدون سفر</a><a href="#ch-9-s-6"><b>۹.۶</b>خروجی: بازی، تحلیل و بلند فکر کردن</a><a href="#ch-9-s-7"><b>۹.۷</b>ماندگاری: مرور و سکون</a><a href="#ch-9-s-8"><b>۹.۸</b>اولین گفت‌وگو: برنامه‌ی هفت‌روزه</a><a href="#ch-9-s-9"><b>۹.۹</b>جمع‌بندی فصل: همان اصول، زبانی دیگر</a></nav>
         </div>
       </header>
@@ -1337,6 +1441,23 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p><strong>تحلیل پس از بازی:</strong> پنج دقیقه صرف پیدا کردن بزرگ‌ترین اشتباه خودتان کنید، <em>پیش از</em> آن‌که موتور شطرنج را باز کنید؛ مثل بازخوانی نوشته‌ی خودتان پیش از سپردن آن به ویراستار.</p></li>
 <li><p><strong>سایه‌خوانی:</strong> بازی یک استاد را حرکت‌به‌حرکت پیش ببرید و قبل از دیدن هر حرکت، حدس بزنید او چه خواهد کرد.</p></li>
 </ul><p class="callout practice"><strong>تمرین حدس حرکت:</strong> یک بازی کلاسیک باز کنید، حرکت‌های بعدی را بپوشانید و برای ۱۰ موقعیت پشت‌سرهم حدس خود را بنویسید. درصد حدس‌های درست مهم نیست؛ مهم این است که چشم‌تان یاد می‌گیرد چه چیزی را ببیند.</p><p>و ترس از اشتباه؟ در شطرنج هر باخت بازخوردی خواندنی است. درست مثل اشتباه‌های گفتاری در فصل ۲، باخت شکست نیست؛ مصالح یادگیری است.</p></div>
+        <section class="exercise" id="predict-move" aria-labelledby="predict-move-title">
+          <header class="exercise-head">
+            <p class="exercise-label">تمرین تعاملی · حرکت بعد</p>
+            <h4 id="predict-move-title">پیش از دیدن پاسخ، حرکت را حدس بزنید</h4>
+          </header>
+          <p>در موقعیت روی صفحه یک حرکت انتخاب کنید و برایش دلیل بیاورید. سپس پاسخ حریف را پیش‌بینی کنید و آن را با پاسخ بازی مقایسه کنید.</p>
+          <div class="exercise-actions">
+            <button type="button" class="exercise-button" data-exercise-toggle aria-expanded="false" aria-controls="predict-move-panel" hidden>شروع تمرین</button>
+            <a class="exercise-link" data-exercise-app href="games/move/index.html">صفحهٔ مستقلِ حرکت بعد</a>
+          </div>
+          <div class="exercise-panel" id="predict-move-panel" hidden>
+            <p class="exercise-status" role="status"></p>
+            <div class="exercise-player"></div>
+            <p class="exercise-reflection"><strong>پس از تمرین</strong> اگر پاسخ فرق داشت، کدام تهدید یا خانه را در تحلیل‌تان ندیده بودید؟</p>
+            <button type="button" class="exercise-button exercise-continue" data-exercise-continue>بستن تمرین و ادامهٔ مطالعه</button>
+          </div>
+        </section>
       </div>
       <div class="sec" id="ch-9-s-7" data-title="ماندگاری: مرور و سکون">
         <h3 class="sec-title"><span class="sec-n">۹.۷</span><span class="sec-t">ماندگاری: مرور و سکون</span><a class="anchor-link" href="#ch-9-s-7" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-9-s-7" data-title="زبان شطرنج: وقتی هر حرکت یک جمله است · ماندگاری: مرور و سکون" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -1406,6 +1527,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">زبان موسیقی: گوش، نت و دستگاه</h2>
           <p class="ch-goal"><b>هدف فصل</b>خواندن، شنیدن و «حرف زدن» به زبان موسیقی، از نت‌نویسی غربی تا ردیف موسیقی ایرانی.</p>
+          <p><a class="exercise-jump" href="#repeat-rhythm">تمرین این فصل · ضرب‌گیر</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-10-s-1"><b>۱۰.۱</b>چرا موسیقی یک زبان است؟</a><a href="#ch-10-s-2"><b>۱۰.۲</b>واژگان: نت، فاصله و ریتم</a><a href="#ch-10-s-3"><b>۱۰.۳</b>دستور: گام، هارمونی، فرم و دستگاه</a><a href="#ch-10-s-4"><b>۱۰.۴</b>لهجه‌ها و فرهنگ: سبک‌ها و سنت‌ها</a><a href="#ch-10-s-5"><b>۱۰.۵</b>غوطه‌وری بدون سفر</a><a href="#ch-10-s-6"><b>۱۰.۶</b>خروجی: آواز، تقلید و بداهه</a><a href="#ch-10-s-7"><b>۱۰.۷</b>ماندگاری: تمرین آگاهانه و مرور</a><a href="#ch-10-s-8"><b>۱۰.۸</b>اولین گفت‌وگو: برنامه‌ی هفت‌روزه</a><a href="#ch-10-s-9"><b>۱۰.۹</b>جمع‌بندی فصل: گوش، زبان دوم شماست</a></nav>
         </div>
       </header>
@@ -1451,6 +1573,23 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p><strong>رونویسی گوشی</strong><sup aria-label="معادل انگلیسی: Transcription" class="fn" data-n="80" data-note="Transcription" role="button" tabindex="0">۸۰</sup><strong>:</strong> یک ملودی کوتاه را فقط با گوش روی کاغذ بیاورید؛ مثل دیکته در زبان خارجی.</p></li>
 <li><p><strong>بداهه با سه نت:</strong> فقط با سه نت، یک «جمله» بسازید و به آن «پاسخ» دهید. محدودیت، خلاقیت را آزاد می‌کند؛ مثل نوشتن داستان با واژه‌های محدود در فصل ۵.</p></li>
 </ul><p class="callout practice"><strong>تمرین پرسش و پاسخ:</strong> یک جمله‌ی چهارنتی بخوانید و با جمله‌ای چهارنتی پاسخ دهید که با نت دیگری تمام شود. حالا پاسخ دوم را طوری بسازید که «قطعی‌تر» تمام شود. شما همین الان درباره‌ی کادانس حرف زدید.</p></div>
+        <section class="exercise" id="repeat-rhythm" aria-labelledby="repeat-rhythm-title">
+          <header class="exercise-head">
+            <p class="exercise-label">تمرین تعاملی · ضرب‌گیر</p>
+            <h4 id="repeat-rhythm-title">الگوی ریتم را با ضرب تکرار کنید</h4>
+          </header>
+          <p>الگو را یک بار کامل بشنوید، سپس ضرب‌های آن را با صفحه یا کلید فاصله تکرار کنید. نمودار ضرب‌های خودتان و الگو را مقایسه کنید.</p>
+          <div class="exercise-actions">
+            <button type="button" class="exercise-button" data-exercise-toggle aria-expanded="false" aria-controls="repeat-rhythm-panel" hidden>شروع تمرین</button>
+            <a class="exercise-link" data-exercise-app href="games/rhythm/index.html">صفحهٔ مستقلِ ضرب‌گیر</a>
+          </div>
+          <div class="exercise-panel" id="repeat-rhythm-panel" hidden>
+            <p class="exercise-status" role="status"></p>
+            <div class="exercise-player"></div>
+            <p class="exercise-reflection"><strong>پس از تمرین</strong> کدام فاصله میان دو ضرب کوتاه‌تر یا بلندتر شد؟ دوباره با تمرکز روی همان فاصله اجرا کنید.</p>
+            <button type="button" class="exercise-button exercise-continue" data-exercise-continue>بستن تمرین و ادامهٔ مطالعه</button>
+          </div>
+        </section>
       </div>
       <div class="sec" id="ch-10-s-7" data-title="ماندگاری: تمرین آگاهانه و مرور">
         <h3 class="sec-title"><span class="sec-n">۱۰.۷</span><span class="sec-t">ماندگاری: تمرین آگاهانه و مرور</span><a class="anchor-link" href="#ch-10-s-7" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-10-s-7" data-title="زبان موسیقی: گوش، نت و دستگاه · ماندگاری: تمرین آگاهانه و مرور" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -1521,6 +1660,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">زبان اقتصاد: گفت‌وگو با نظام‌ها</h2>
           <p class="ch-goal"><b>هدف فصل</b>فهمیدن و به‌کار بردن زبانی که اخبار، سیاست‌ها و تصمیم‌های مالی روزمره با آن گفته می‌شوند.</p>
+          <p><a class="exercise-jump" href="#record-forecast">تمرین این فصل · قبلش بنویس</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-11-s-1"><b>۱۱.۱</b>چرا اقتصاد یک زبان است؟</a><a href="#ch-11-s-2"><b>۱۱.۲</b>واژگان: مفاهیم پایه و دوستان دروغین</a><a href="#ch-11-s-3"><b>۱۱.۳</b>دستور: چهار قاعده‌ی فکر اقتصادی</a><a href="#ch-11-s-4"><b>۱۱.۴</b>لهجه‌ها و فرهنگ: مکتب‌های اقتصادی</a><a href="#ch-11-s-5"><b>۱۱.۵</b>غوطه‌وری بدون سفر</a><a href="#ch-11-s-6"><b>۱۱.۶</b>خروجی: توضیح سه‌جمله‌ای و دفترچه‌ی پیش‌بینی</a><a href="#ch-11-s-7"><b>۱۱.۷</b>ماندگاری: مرور و به‌روزرسانی</a><a href="#ch-11-s-8"><b>۱۱.۸</b>اولین گفت‌وگو: برنامه‌ی هفت‌روزه</a><a href="#ch-11-s-9"><b>۱۱.۹</b>جمع‌بندی فصل: شهروندی که زبان اقتصاد را می‌فهمد</a></nav>
         </div>
       </header>
@@ -1573,6 +1713,24 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p><strong>توضیح برای دوست:</strong> مفهومی مثل تورم یا هزینه‌ی فرصت را برای یک دوست یا نوجوان توضیح دهید. جاهایی که گیر می‌کنید، دقیقاً جاهایی است که هنوز بلد نیستید.</p></li>
 <li><p><strong>دفترچه‌ی پیش‌بینی:</strong> یک پیش‌بینی ساده و قابل‌سنجش بنویسید («تا سه ماه دیگر قیمت فلان کالا بالاتر می‌رود») همراه با دلیل. سه ماه بعد برگردید و ببینید استدلالتان کجا درست یا غلط بود. این بازخورد، همان شریک زبانی شماست.</p></li>
 </ul><p class="callout practice"><strong>تمرین:</strong> این هفته یک خبر اقتصادی انتخاب کنید و آن را یک بار با «لهجه‌ی» کینزی و یک بار با «لهجه‌ی» پولی توضیح دهید. لازم نیست کامل باشد؛ تمرین تغییر لهجه است، مثل تمرین تغییر سبک در فصل ۳.</p></div>
+        <section class="exercise" id="record-forecast" aria-labelledby="record-forecast-title">
+          <header class="exercise-head">
+            <p class="exercise-label">تمرین تعاملی · قبلش بنویس</p>
+            <h4 id="record-forecast-title">یک پیش‌بینی قابل سنجش ثبت کنید</h4>
+          </header>
+          <p>برای یک موضوع روزمره مثل قیمت یک کالا، مقدار یا رویدادی را حدس بزنید. دلیل حدس و تاریخ بازبینی را در دفترچه بنویسید.</p>
+          <p class="exercise-note">در موعد بازبینی، همین دفترچه را می‌توانید از <a href="#review-forecast">تمرین فصل استراتژی</a> هم باز کنید.</p>
+          <div class="exercise-actions">
+            <button type="button" class="exercise-button" data-exercise-toggle aria-expanded="false" aria-controls="record-forecast-panel" hidden>شروع تمرین</button>
+            <a class="exercise-link" data-exercise-app href="games/forecast/index.html?view=new">صفحهٔ مستقلِ قبلش بنویس</a>
+          </div>
+          <div class="exercise-panel" id="record-forecast-panel" hidden>
+            <p class="exercise-status" role="status"></p>
+            <div class="exercise-player"></div>
+            <p class="exercise-reflection"><strong>پس از تمرین</strong> در موعدی که تعیین کردید، نتیجه را ثبت کنید و ببینید کدام بخش از دلیل اولیه‌تان نیاز به بازنگری دارد.</p>
+            <button type="button" class="exercise-button exercise-continue" data-exercise-continue>بستن تمرین و ادامهٔ مطالعه</button>
+          </div>
+        </section>
       </div>
       <div class="sec" id="ch-11-s-7" data-title="ماندگاری: مرور و به‌روزرسانی">
         <h3 class="sec-title"><span class="sec-n">۱۱.۷</span><span class="sec-t">ماندگاری: مرور و به‌روزرسانی</span><a class="anchor-link" href="#ch-11-s-7" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-11-s-7" data-title="زبان اقتصاد: گفت‌وگو با نظام‌ها · ماندگاری: مرور و به‌روزرسانی" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -1643,6 +1801,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">زبان بورس: خواندن گفت‌وگوی بازار</h2>
           <p class="ch-goal"><b>هدف فصل</b>فهمیدن واژگان، دستور و لهجه‌های بازار سرمایه، تا گزارش‌ها و تحلیل‌ها را بخوانید و بسنجید.</p>
+          <p><a class="exercise-jump" href="#report">تمرین این فصل · گزارش را بخوان</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-12-s-1"><b>۱۲.۱</b>چرا بورس یک زبان است؟</a><a href="#ch-12-s-2"><b>۱۲.۲</b>واژگان: نماد، شاخص و نسبت‌ها</a><a href="#ch-12-s-3"><b>۱۲.۳</b>دستور: صورت‌های مالی، ریسک و بازده</a><a href="#ch-12-s-4"><b>۱۲.۴</b>لهجه‌ها و فرهنگ: مکتب‌های تحلیل</a><a href="#ch-12-s-5"><b>۱۲.۵</b>غوطه‌وری بدون سفر و بدون ریسک</a><a href="#ch-12-s-6"><b>۱۲.۶</b>خروجی: فرضیه، دفترچه‌ی تصمیم و توضیح دودقیقه‌ای</a><a href="#ch-12-s-7"><b>۱۲.۷</b>ماندگاری: تصمیم را بسنج، نه نتیجه را</a><a href="#ch-12-s-8"><b>۱۲.۸</b>اولین گفت‌وگو: برنامه‌ی هفت‌روزه</a><a href="#ch-12-s-9"><b>۱۲.۹</b>جمع‌بندی فصل: روان خواندن، نه پیشگویی</a></nav>
         </div>
       </header>
@@ -1694,6 +1853,23 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p><strong>دفترچه‌ی تصمیم:</strong> تاریخ، تصمیم، دلیل و احساستان را بنویسید. بعدها خواهید دید چقدر از تصمیم‌ها را ترس یا هیجان گرفته‌اند.</p></li>
 <li><p><strong>توضیح دودقیقه‌ای:</strong> مدل کسب‌وکار یک شرکت را در دو دقیقه برای یک دوست توضیح دهید. اگر نتوانستید، هنوز آن را نمی‌فهمید.</p></li>
 </ul><p class="callout practice"><strong>تمرین:</strong> صورت سود و زیان یک شرکت را باز کنید و فقط سه عدد را پیدا کنید: درآمد، سود خالص و تعداد سهام. حالا سود هر سهم را خودتان حساب کنید و با عدد گزارش‌شده بسنجید.</p></div>
+        <section aria-labelledby="report-title" class="exercise" id="report">
+<header class="exercise-head">
+<p class="exercise-label">تمرین تعاملی · گزارش را بخوان</p>
+<h4 id="report-title">خواندن گزارش مالی</h4>
+</header>
+<p>در گزارش یک شرکت فرضی، درآمد، سود خالص و تعداد سهام را پیدا کنید. سود هر سهم را حساب کنید و تغییر سود را توضیح دهید.</p>
+<div class="exercise-actions">
+<button aria-controls="report-panel" aria-expanded="false" class="exercise-button" data-exercise-toggle="" hidden="" type="button">شروع تمرین</button>
+<a class="exercise-link" data-exercise-app="" href="games/report/index.html">صفحهٔ مستقلِ گزارش را بخوان</a>
+</div>
+<div class="exercise-panel" hidden="" id="report-panel">
+<p class="exercise-status" role="status"></p>
+<div class="exercise-player"></div>
+<p class="exercise-reflection"><strong>پس از تمرین</strong> کدام سطر گزارش، دلیل کاهش سود را نشان می‌دهد؟</p>
+<button class="exercise-button exercise-continue" data-exercise-continue="" type="button">بستن تمرین و ادامهٔ مطالعه</button>
+</div>
+</section>
       </div>
       <div class="sec" id="ch-12-s-7" data-title="ماندگاری: تصمیم را بسنج، نه نتیجه را">
         <h3 class="sec-title"><span class="sec-n">۱۲.۷</span><span class="sec-t">ماندگاری: تصمیم را بسنج، نه نتیجه را</span><a class="anchor-link" href="#ch-12-s-7" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-12-s-7" data-title="زبان بورس: خواندن گفت‌وگوی بازار · ماندگاری: تصمیم را بسنج، نه نتیجه را" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -1766,6 +1942,7 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
           </div>
           <h2 class="ch-title">زبان استراتژی: دستور زبان تصمیم</h2>
           <p class="ch-goal"><b>هدف فصل</b>تمایز دادن استراتژی واقعی از واژه‌پردازی، و نوشتن استراتژی روشن برای سازمان یا زندگی شخصی.</p>
+          <p><a class="exercise-jump" href="#review-forecast">تمرین این فصل · قبلش بنویس</a></p>
           <nav class="ch-toc" aria-label="در این فصل"><a href="#ch-13-s-1"><b>۱۳.۱</b>چرا استراتژی یک زبان است؟</a><a href="#ch-13-s-2"><b>۱۳.۲</b>واژگان: از مأموریت تا خندق</a><a href="#ch-13-s-3"><b>۱۳.۳</b>دستور: هسته‌ی سه‌بخشی استراتژی</a><a href="#ch-13-s-4"><b>۱۳.۴</b>لهجه‌ها و فرهنگ: مکتب‌های استراتژی</a><a href="#ch-13-s-5"><b>۱۳.۵</b>غوطه‌وری بدون سفر</a><a href="#ch-13-s-6"><b>۱۳.۶</b>خروجی: استراتژی یک‌صفحه‌ای و پیش‌مرگ</a><a href="#ch-13-s-7"><b>۱۳.۷</b>ماندگاری: بازنگری و تازه نگه داشتن زبان</a><a href="#ch-13-s-8"><b>۱۳.۸</b>اولین گفت‌وگو: برنامه‌ی هفت‌روزه</a><a href="#ch-13-s-9"><b>۱۳.۹</b>جمع‌بندی فصل و بخش دوم: یک دستور، پنج زبان</a></nav>
         </div>
       </header>
@@ -1825,6 +2002,24 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <li><p><strong>دفترچه‌ی تصمیم:</strong> مثل فصل ۱۲، استدلال تصمیم‌ها را بنویسید و بعداً بسنجید، نه فقط نتیجه‌ها را.</p></li>
 <li><p><strong>مراقب کلیشه باشید:</strong> واژه‌های استراتژی زود فرسوده می‌شوند. اگر دیدید جمله‌ای را بدون فکر تکرار می‌کنید، آن را با زبان ساده بازنویسی کنید.</p></li>
 </ul></div>
+        <section class="exercise" id="review-forecast" aria-labelledby="review-forecast-title">
+          <header class="exercise-head">
+            <p class="exercise-label">تمرین تعاملی · قبلش بنویس</p>
+            <h4 id="review-forecast-title">استدلال پشت یک تصمیم را مرور کنید</h4>
+          </header>
+          <p>یکی از پیش‌بینی‌های موعدرسیدهٔ دفترچه را باز کنید و نتیجهٔ واقعی را ثبت کنید. اگر ورودی ندارید، برای یک تصمیم واقعی پیش‌بینی و دلیلش را بنویسید تا بعداً برگردید.</p>
+          <p class="exercise-note">این همان دفترچه‌ای است که در <a href="#record-forecast">فصل اقتصاد</a> برای ثبت پیش‌بینی استفاده می‌شود.</p>
+          <div class="exercise-actions">
+            <button type="button" class="exercise-button" data-exercise-toggle aria-expanded="false" aria-controls="review-forecast-panel" hidden>شروع تمرین</button>
+            <a class="exercise-link" data-exercise-app href="games/forecast/index.html">صفحهٔ مستقلِ قبلش بنویس</a>
+          </div>
+          <div class="exercise-panel" id="review-forecast-panel" hidden>
+            <p class="exercise-status" role="status"></p>
+            <div class="exercise-player"></div>
+            <p class="exercise-reflection"><strong>پس از تمرین</strong> در یادداشت بازبینی مشخص کنید با اطلاعاتی که آن روز داشتید، آیا هنوز همان تصمیم را می‌گرفتید و چرا.</p>
+            <button type="button" class="exercise-button exercise-continue" data-exercise-continue>بستن تمرین و ادامهٔ مطالعه</button>
+          </div>
+        </section>
       </div>
       <div class="sec" id="ch-13-s-8" data-title="اولین گفت‌وگو: برنامه‌ی هفت‌روزه">
         <h3 class="sec-title"><span class="sec-n">۱۳.۸</span><span class="sec-t">اولین گفت‌وگو: برنامه‌ی هفت‌روزه</span><a class="anchor-link" href="#ch-13-s-8" aria-label="پیوند مستقیم به این بخش">#</a><button class="bm" data-id="ch-13-s-8" data-title="زبان استراتژی: دستور زبان تصمیم · اولین گفت‌وگو: برنامه‌ی هفت‌روزه" aria-label="نشان‌گذاری این بخش" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></h3>
@@ -1892,13 +2087,13 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
         </div>
       </header>
       <div class="sec" id="app-1-body" data-title="چک‌لیست برنامه‌ریزی ۳۰ روزه">
-        <div class="content"><p>این چک‌لیست به شما کمک می‌کند تا از روز اول بدون سردرگمی شروع کنید. این برنامه بر اساس اصل «قدم‌های کوچک» طراحی شده است. هر روز یکی از این کارها را انجام دهید. نیازی به انجام همه آن‌ها در یک روز نیست، اما تداوم کلید موفقیت است.</p><div class="table-wrap"><table>
+        <div class="content"><p>این چک‌لیست به شما کمک می‌کند تا از روز اول بدون سردرگمی شروع کنید. این برنامه بر اساس اصل «قدم‌های کوچک» طراحی شده است. هر روز دست‌کم یکی از فعالیت‌های هفته را انجام دهید و روز آن را در تقویم زیر علامت بزنید. نیازی به انجام همه آن‌ها در یک روز نیست، اما تداوم کلید موفقیت است.</p><div class="table-wrap"><table>
 
 <thead>
 <tr>
 <th>هفته</th>
 <th>تمرکز اصلی</th>
-<th>فعالیت‌های روزانه (انتخاب ۲ مورد)</th>
+<th>فعالیت روزانه (انتخاب یک مورد)</th>
 <th>هدف هفتگی</th>
 </tr>
 </thead>
@@ -1909,21 +2104,21 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <td><p>۱. تغییر زبان گوشی و کامپیوتر.</p>
 <p>۲. نصب دو اپلیکیشن یادگیری نظیر Duolingo و Anki</p>
 <p>۳. دنبال کردن سه پیج اینستاگرام/یوتیوب به زبان هدف.</p></td>
-<td>ایجاد محیط دیجیتال چندزبانه.</td>
+<td><a href="#app-3">از یکی از پیوست‌های عبارت‌ها یک کارت مرور ذخیره کنید.</a></td>
 </tr>
 <tr>
 <td>هفته ۲</td>
 <td>ورودی شنیداری</td>
 <td><p>۱. گوش دادن به ۱ اپیزود پادکست ساده (روزانه ۱۰ دقیقه).</p>
 <p>۲. نوشتن ۳ جمله از چیزهایی که در پادکست فهمیدید.</p></td>
-<td>عادت‌سازی برای گوش دادن فعال.</td>
+<td><a href="#shadowing">یک جمله را بشنوید و اولین اجرای خود را در «هم‌صدا» ضبط کنید.</a></td>
 </tr>
 <tr>
 <td>هفته ۳</td>
 <td>ورودی خواندنی</td>
 <td><p>۱. خواندن ۱ صفحه از کتاب داستان سطح‌بندی شده .</p>
 <p>۲. یادگیری ۵ لغت جدید و ثبت در فلش‌کارت.</p></td>
-<td>گسترش دایره لغات در بافت.</td>
+<td><a href="#read-sign">یک معمای ریز‌بین حل کنید و سرنخ آن را یادداشت کنید.</a></td>
 </tr>
 <tr>
 <td>هفته ۴</td>
@@ -1931,10 +2126,13 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <td><p>۱. صحبت با خود در آینه به مدت ۲ دقیقه (توصیف روز).<br/>
 ۲. ضبط صدای خود در گوشی و گوش دادن به آن.</p>
 <p>۳. نوشتن یک پست کوتاه در لینکدین/X به زبان هدف.</p></td>
-<td>غلبه بر ترس از صحبت کردن.</td>
+<td><a href="#interview">سه پاسخ مصاحبهٔ خود را بنویسید و برای مرور نگه دارید.</a></td>
 </tr>
 </tbody>
-</table></div><p class="callout tip"><strong>نکته برای خواننده:</strong> اگر یک روز را از دست دادید، نگران نباشید. فقط روز بعد دوباره شروع کنید.</p></div>
+</table></div>
+<p>روز ۲۹ کارت‌ها، ضبط و نوشتهٔ مصاحبه‌تان را مرور کنید. روز ۳۰ یکی از همان فعالیت‌ها را تکرار کنید و تفاوت را در یادداشت ماه بنویسید.</p>
+<p>برای مرور پایان ماه، <a href="games/recall/index.html#deck">جعبهٔ کارت‌ها</a>، <a href="games/echo/index.html?history=all">ضبط‌های من</a>، <a href="games/index.html#journal">دفتر کشف ریز‌بین</a> یا <a href="#interview">پاسخ‌های مصاحبه</a> را باز کنید.</p>
+<section class="month-plan" id="month-plan" hidden><h4>تقویم تمرین من</h4><div class="plan-days"></div><p role="status" id="plan-count"></p><label>یادداشت پایان ماه<textarea id="plan-note" rows="3" maxlength="1200"></textarea></label></section><p class="callout tip"><strong>نکته برای خواننده:</strong> اگر یک روز را از دست دادید، نگران نباشید. فقط روز بعد دوباره شروع کنید.</p></div>
       </div>
       <details class="notes"><summary>معادل‌های انگلیسی اصطلاحات این بخش (۱)</summary><ol>
         <li value="46"><span>The 30-Day Launch Plan</span></li>
@@ -2003,46 +2201,46 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 <tr>
 <td rowspan="2">۱. شروع مکالمه<sup aria-label="معادل انگلیسی: Ice Breakers" class="fn" data-n="48" data-note="Ice Breakers" role="button" tabindex="0">۴۸</sup></td>
 <td>سلام، من [نام] هستم. دارم [زبان] یاد می‌گیرم. اشکالی نداره اگر با هم تمرین کنیم؟</td>
-<td class="ltr" dir="ltr">Hi, I’m [Name]. I’m learning [Language]. Do you mind if I practice with you?</td>
+<td class="ltr" dir="ltr">Hi, I’m [Name]. I’m learning [Language]. Do you mind if I practice with you?<a class="keep-card" data-card="appendix-3-1" href="games/recall/index.html#keep-appendix-3-1">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>میشه کمی آهسته‌تر صحبت کنی؟ هنوز دارم به زبان عادت می‌کنم.</td>
-<td class="ltr" dir="ltr">Could you please speak a little slower? I’m still getting used to the language.</td>
+<td class="ltr" dir="ltr">Could you please speak a little slower? I’m still getting used to the language.<a class="keep-card" data-card="appendix-3-2" href="games/recall/index.html#keep-appendix-3-2">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td rowspan="3">۲. مدیریت اشتباه<sup aria-label="معادل انگلیسی: Recovery Strategies" class="fn" data-n="49" data-note="Recovery Strategies" role="button" tabindex="0">۴۹</sup></td>
 <td>چطور [کلمه فارسی] را در [زبان هدف] می‌گویند؟</td>
-<td class="ltr" dir="ltr">How do you say [Persian Word] in [Target Language]?</td>
+<td class="ltr" dir="ltr">How do you say [Persian Word] in [Target Language]?<a class="keep-card" data-card="appendix-3-3" href="games/recall/index.html#keep-appendix-3-3">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>معنی [کلمه] چیست؟</td>
-<td class="ltr" dir="ltr">What does [Word] mean?</td>
+<td class="ltr" dir="ltr">What does [Word] mean?<a class="keep-card" data-card="appendix-3-4" href="games/recall/index.html#keep-appendix-3-4">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>ببخشید، رشته کلام از دستم در رفت (یادم رفت ادامه بدم). میشه تکرار کنی؟</td>
-<td class="ltr" dir="ltr">Sorry, I lost my train of thought. Could you repeat that?</td>
+<td class="ltr" dir="ltr">Sorry, I lost my train of thought. Could you repeat that?<a class="keep-card" data-card="appendix-3-5" href="games/recall/index.html#keep-appendix-3-5">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td rowspan="3">۳. مکالمات کاری<sup aria-label="معادل انگلیسی: Professional Phrases" class="fn" data-n="50" data-note="Professional Phrases" role="button" tabindex="0">۵۰</sup></td>
 <td>بیایید یک تماس هماهنگ کنیم تا بیشتر در موردش صحبت کنیم.</td>
-<td class="ltr" dir="ltr">Let’s schedule a call to discuss this further.</td>
+<td class="ltr" dir="ltr">Let’s schedule a call to discuss this further.<a class="keep-card" data-card="appendix-3-6" href="games/recall/index.html#keep-appendix-3-6">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>روی این موضوع تحقیق می‌کنم و تا پایان روز به شما خبر می‌دهم.</td>
-<td class="ltr" dir="ltr">I’ll look into this and get back to you by EOD (End of Day).</td>
+<td class="ltr" dir="ltr">I’ll look into this and get back to you by EOD (End of Day).<a class="keep-card" data-card="appendix-3-7" href="games/recall/index.html#keep-appendix-3-7">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>طرح خوبی است. من موافقم / پایه‌ام.</td>
-<td class="ltr" dir="ltr">That sounds like a plan. I’m on board.</td>
+<td class="ltr" dir="ltr">That sounds like a plan. I’m on board.<a class="keep-card" data-card="appendix-3-8" href="games/recall/index.html#keep-appendix-3-8">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td rowspan="2">۴. پایان مکالمه<sup aria-label="معادل انگلیسی: Closing Gracefully" class="fn" data-n="51" data-note="Closing Gracefully" role="button" tabindex="0">۵۱</sup></td>
 <td>صحبت کردن با شما عالی بود. بیا در ارتباط باشیم.</td>
-<td class="ltr" dir="ltr">It was great talking to you. Let’s keep in touch.</td>
+<td class="ltr" dir="ltr">It was great talking to you. Let’s keep in touch.<a class="keep-card" data-card="appendix-3-9" href="games/recall/index.html#keep-appendix-3-9">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>ممنون از صبر شما. من هر روز دارم بهتر می‌شم!</td>
-<td class="ltr" dir="ltr">Thanks for your patience. I’m improving every day!</td>
+<td class="ltr" dir="ltr">Thanks for your patience. I’m improving every day!<a class="keep-card" data-card="appendix-3-10" href="games/recall/index.html#keep-appendix-3-10">برای مرور نگه دار</a></td>
 </tr>
 </tbody>
 </table></div></div>
@@ -2085,52 +2283,52 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 </p>
 <p>Brise-glaces</p></td>
 <td>سلام، من [نام] هستم. دارم فرانسوی یاد می‌گیرم. اشکالی نداره اگر با هم تمرین کنیم؟</td>
-<td class="ltr" dir="ltr">Bonjour, je m'appelle [Nom]. J'apprends le français. Ça ne vous dérange pas si on pratique ensemble ?</td>
+<td class="ltr" dir="ltr">Bonjour, je m'appelle [Nom]. J'apprends le français. Ça ne vous dérange pas si on pratique ensemble ?<a class="keep-card" data-card="appendix-4-1" href="games/recall/index.html#keep-appendix-4-1">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>میشه کمی آهسته‌تر صحبت کنید، لطفاً؟ هنوز دارم به زبان عادت می‌کنم.</td>
-<td class="ltr" dir="ltr">Pourriez-vous parler un peu plus lentement, s'il vous plaît ? Je m'habitue encore à la langue.</td>
+<td class="ltr" dir="ltr">Pourriez-vous parler un peu plus lentement, s'il vous plaît ? Je m'habitue encore à la langue.<a class="keep-card" data-card="appendix-4-2" href="games/recall/index.html#keep-appendix-4-2">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td rowspan="3"><p>۲. مدیریت اشتباه
 </p>
 <p>Stratégies de récupération</p></td>
 <td>چطور [کلمه فارسی] را به فرانسوی می‌گویند؟</td>
-<td>Comment dit-on [کلمه فارسی] en français ?</td>
+<td>Comment dit-on [کلمه فارسی] en français ?<a class="keep-card" data-card="appendix-4-3" href="games/recall/index.html#keep-appendix-4-3">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>معنی [کلمه] چیست؟</td>
-<td>Que veut dire [کلمه] ?</td>
+<td>Que veut dire [کلمه] ?<a class="keep-card" data-card="appendix-4-4" href="games/recall/index.html#keep-appendix-4-4">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>ببخشید، رشته کلام از دستم در رفت. میشه تکرار کنید، لطفاً؟</td>
-<td class="ltr" dir="ltr">Désolé, j'ai perdu le fil de ma pensée. Pourriez-vous répéter, s'il vous plaît ?</td>
+<td class="ltr" dir="ltr">Désolé, j'ai perdu le fil de ma pensée. Pourriez-vous répéter, s'il vous plaît ?<a class="keep-card" data-card="appendix-4-5" href="games/recall/index.html#keep-appendix-4-5">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td rowspan="3"><p>۳. مکالمات کاری
 </p>
 <p>Phrases professionnelles</p></td>
 <td>بیایید یک تماس هماهنگ کنیم تا بیشتر در موردش صحبت کنیم.</td>
-<td class="ltr" dir="ltr">Planifions un appel pour en discuter davantage.</td>
+<td class="ltr" dir="ltr">Planifions un appel pour en discuter davantage.<a class="keep-card" data-card="appendix-4-6" href="games/recall/index.html#keep-appendix-4-6">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>روی این موضوع تحقیق می‌کنم و تا پایان روز به شما خبر می‌دهم.</td>
-<td class="ltr" dir="ltr">Je vais me renseigner là-dessus et je reviens vers vous d'ici la fin de journée.</td>
+<td class="ltr" dir="ltr">Je vais me renseigner là-dessus et je reviens vers vous d'ici la fin de journée.<a class="keep-card" data-card="appendix-4-7" href="games/recall/index.html#keep-appendix-4-7">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>طرح خوبی است. من موافقم / پایه‌ام.</td>
-<td class="ltr" dir="ltr">Ça me semble être un bon plan. Je suis partant(e).</td>
+<td class="ltr" dir="ltr">Ça me semble être un bon plan. Je suis partant(e).<a class="keep-card" data-card="appendix-4-8" href="games/recall/index.html#keep-appendix-4-8">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td rowspan="2"><p>۴. پایان مکالمه
 </p>
 <p>Clôturer avec élégance</p></td>
 <td>صحبت کردن با شما عالی بود. بیا در ارتباط باشیم!</td>
-<td class="ltr" dir="ltr">C'était un plaisir de discuter avec vous. Restons en contact !</td>
+<td class="ltr" dir="ltr">C'était un plaisir de discuter avec vous. Restons en contact !<a class="keep-card" data-card="appendix-4-9" href="games/recall/index.html#keep-appendix-4-9">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>ممنون از صبر شما. من هر روز دارم بهتر می‌شم!</td>
-<td class="ltr" dir="ltr">Merci de votre patience. Je m'améliore chaque jour !</td>
+<td class="ltr" dir="ltr">Merci de votre patience. Je m'améliore chaque jour !<a class="keep-card" data-card="appendix-4-10" href="games/recall/index.html#keep-appendix-4-10">برای مرور نگه دار</a></td>
 </tr>
 </tbody>
 </table></div></div>
@@ -2168,52 +2366,52 @@ sup.fn:hover,sup.fn:focus-visible{background:var(--gold-soft)}
 </p>
 <p>Gesprächseinstieg</p></td>
 <td>سلام، من [نام] هستم. دارم آلمانی یاد می‌گیرم. اشکالی نداره اگر با هم تمرین کنیم؟</td>
-<td class="ltr" dir="ltr">Hallo, ich bin [Name]. Ich lerne Deutsch. Macht es Ihnen etwas aus, wenn wir zusammen üben?</td>
+<td class="ltr" dir="ltr">Hallo, ich bin [Name]. Ich lerne Deutsch. Macht es Ihnen etwas aus, wenn wir zusammen üben?<a class="keep-card" data-card="appendix-5-1" href="games/recall/index.html#keep-appendix-5-1">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>میشه کمی آهسته‌تر صحبت کنید، لطفاً؟ هنوز دارم به زبان عادت می‌کنم.</td>
-<td class="ltr" dir="ltr">Könnten Sie bitte etwas langsamer sprechen? Ich gewöhne mich noch an die Sprache.</td>
+<td class="ltr" dir="ltr">Könnten Sie bitte etwas langsamer sprechen? Ich gewöhne mich noch an die Sprache.<a class="keep-card" data-card="appendix-5-2" href="games/recall/index.html#keep-appendix-5-2">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td rowspan="3"><p>۲. مدیریت اشتباه
 </p>
 <p>Fehlerkorrektur</p></td>
 <td>چطور [کلمه فارسی] را به آلمانی می‌گویند؟</td>
-<td>Wie sagt man [کلمه فارسی] auf Deutsch?</td>
+<td>Wie sagt man [کلمه فارسی] auf Deutsch?<a class="keep-card" data-card="appendix-5-3" href="games/recall/index.html#keep-appendix-5-3">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>معنی [کلمه] چیست؟</td>
-<td>Was bedeutet [کلمه]?</td>
+<td>Was bedeutet [کلمه]?<a class="keep-card" data-card="appendix-5-4" href="games/recall/index.html#keep-appendix-5-4">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>ببخشید، رشته کلام از دستم در رفت. میشه تکرار کنید، لطفاً؟</td>
-<td class="ltr" dir="ltr">Entschuldigung, ich habe den Faden verloren. Könnten Sie das bitte wiederholen?</td>
+<td class="ltr" dir="ltr">Entschuldigung, ich habe den Faden verloren. Könnten Sie das bitte wiederholen?<a class="keep-card" data-card="appendix-5-5" href="games/recall/index.html#keep-appendix-5-5">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td rowspan="3"><p>۳. مکالمات کاری
 </p>
 <p>Berufliche Kommunikation</p></td>
 <td>بیایید یک جلسه هماهنگ کنیم تا بیشتر در موردش صحبت کنیم.</td>
-<td class="ltr" dir="ltr">Lassen Sie uns einen Termin vereinbaren, um das weiter zu besprechen.</td>
+<td class="ltr" dir="ltr">Lassen Sie uns einen Termin vereinbaren, um das weiter zu besprechen.<a class="keep-card" data-card="appendix-5-6" href="games/recall/index.html#keep-appendix-5-6">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>روی این موضوع تحقیق می‌کنم و تا پایان روز به شما خبر می‌دهم.</td>
-<td class="ltr" dir="ltr">Ich werde mich darum kümmern und mich bis Ende des Tages bei Ihnen melden.</td>
+<td class="ltr" dir="ltr">Ich werde mich darum kümmern und mich bis Ende des Tages bei Ihnen melden.<a class="keep-card" data-card="appendix-5-7" href="games/recall/index.html#keep-appendix-5-7">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>طرح خوبی است. من موافقم / پایه‌ام.</td>
-<td class="ltr" dir="ltr">Das klingt nach einem guten Plan. Ich bin dabei.</td>
+<td class="ltr" dir="ltr">Das klingt nach einem guten Plan. Ich bin dabei.<a class="keep-card" data-card="appendix-5-8" href="games/recall/index.html#keep-appendix-5-8">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td rowspan="2"><p>۴. پایان مکالمه</p>
 <p>
 Gesprächsabschluss</p></td>
 <td>صحبت کردن با شما عالی بود. بیا در ارتباط باشیم!</td>
-<td class="ltr" dir="ltr">Es war schön, mit Ihnen zu sprechen. Lassen Sie uns in Kontakt bleiben!</td>
+<td class="ltr" dir="ltr">Es war schön, mit Ihnen zu sprechen. Lassen Sie uns in Kontakt bleiben!<a class="keep-card" data-card="appendix-5-9" href="games/recall/index.html#keep-appendix-5-9">برای مرور نگه دار</a></td>
 </tr>
 <tr>
 <td>ممنون از صبر شما. من هر روز دارم بهتر می‌شم!</td>
-<td class="ltr" dir="ltr">Danke für Ihre Geduld. Ich werde jeden Tag besser!</td>
+<td class="ltr" dir="ltr">Danke für Ihre Geduld. Ich werde jeden Tag besser!<a class="keep-card" data-card="appendix-5-10" href="games/recall/index.html#keep-appendix-5-10">برای مرور نگه دار</a></td>
 </tr>
 </tbody>
 </table></div></div>
@@ -2237,48 +2435,48 @@ Gesprächsabschluss</p></td>
         <div class="content"><p>این واژه‌نامه کلیدی‌ترین اصطلاحات پنج زبان بخش دوم را در یک‌جا جمع می‌کند. پیشنهاد می‌کنیم هر ردیف را به یک کارت SRS تبدیل کنید (فصل ۳) و پشت کارت، یک مثال از زندگی یا کار خودتان بنویسید.</p><h4>شطرنج (فصل ۹)</h4><div class="table-wrap"><table>
 <thead><tr><th>اصطلاح</th><th>معادل انگلیسی</th><th>معنای ساده</th></tr></thead>
 <tbody>
-<tr><td>نشانه‌گذاری جبری</td><td><bdi dir="ltr">Algebraic Notation</bdi></td><td>نوشتن حرکت‌ها با نشانی خانه‌ها، مثل <bdi dir="ltr">e4</bdi></td></tr>
-<tr><td>گامبی</td><td><bdi dir="ltr">Gambit</bdi></td><td>فدا کردن عمدی مهره در گشایش برای گرفتن ابتکار</td></tr>
-<tr><td>فورک</td><td><bdi dir="ltr">Fork</bdi></td><td>حمله‌ی هم‌زمان یک مهره به دو هدف</td></tr>
-<tr><td>پین</td><td><bdi dir="ltr">Pin</bdi></td><td>مهره‌ای که چون پشتش مهره‌ی باارزش‌تری است، نمی‌تواند حرکت کند</td></tr>
-<tr><td>زوگ‌زوانگ</td><td><bdi dir="ltr">Zugzwang</bdi></td><td>موقعیتی که هر حرکتی وضع بازیکن را بدتر می‌کند</td></tr>
-<tr><td>قلعه</td><td><bdi dir="ltr">Castling</bdi></td><td>حرکت هم‌زمان شاه و رخ برای امن کردن شاه</td></tr>
+<tr><td>نشانه‌گذاری جبری</td><td><bdi dir="ltr">Algebraic Notation</bdi></td><td>نوشتن حرکت‌ها با نشانی خانه‌ها، مثل <bdi dir="ltr">e4</bdi><a class="keep-card" data-card="appendix-6-1" href="games/recall/index.html#keep-appendix-6-1">برای مرور نگه دار</a></td></tr>
+<tr><td>گامبی</td><td><bdi dir="ltr">Gambit</bdi></td><td>فدا کردن عمدی مهره در گشایش برای گرفتن ابتکار<a class="keep-card" data-card="appendix-6-2" href="games/recall/index.html#keep-appendix-6-2">برای مرور نگه دار</a></td></tr>
+<tr><td>فورک</td><td><bdi dir="ltr">Fork</bdi></td><td>حمله‌ی هم‌زمان یک مهره به دو هدف<a class="keep-card" data-card="appendix-6-3" href="games/recall/index.html#keep-appendix-6-3">برای مرور نگه دار</a></td></tr>
+<tr><td>پین</td><td><bdi dir="ltr">Pin</bdi></td><td>مهره‌ای که چون پشتش مهره‌ی باارزش‌تری است، نمی‌تواند حرکت کند<a class="keep-card" data-card="appendix-6-4" href="games/recall/index.html#keep-appendix-6-4">برای مرور نگه دار</a></td></tr>
+<tr><td>زوگ‌زوانگ</td><td><bdi dir="ltr">Zugzwang</bdi></td><td>موقعیتی که هر حرکتی وضع بازیکن را بدتر می‌کند<a class="keep-card" data-card="appendix-6-5" href="games/recall/index.html#keep-appendix-6-5">برای مرور نگه دار</a></td></tr>
+<tr><td>قلعه</td><td><bdi dir="ltr">Castling</bdi></td><td>حرکت هم‌زمان شاه و رخ برای امن کردن شاه<a class="keep-card" data-card="appendix-6-6" href="games/recall/index.html#keep-appendix-6-6">برای مرور نگه دار</a></td></tr>
 </tbody></table></div><h4>موسیقی (فصل ۱۰)</h4><div class="table-wrap"><table>
 <thead><tr><th>اصطلاح</th><th>معادل انگلیسی</th><th>معنای ساده</th></tr></thead>
 <tbody>
-<tr><td>فاصله</td><td><bdi dir="ltr">Interval</bdi></td><td>فاصله‌ی ارتفاع میان دو نت</td></tr>
-<tr><td>کادانس</td><td><bdi dir="ltr">Cadence</bdi></td><td>فرود یا پایان‌بندی یک جمله‌ی موسیقایی</td></tr>
-<tr><td>موتیف</td><td><bdi dir="ltr">Motif</bdi></td><td>کوتاه‌ترین ایده‌ی موسیقایی که تکرار و دگرگون می‌شود</td></tr>
-<tr><td>دستگاه</td><td><bdi dir="ltr">Dastgah</bdi></td><td>نظام مدال موسیقی ایرانی با گوشه‌ها و فضای حسی خاص</td></tr>
-<tr><td>گوشه</td><td><bdi dir="ltr">Gusheh</bdi></td><td>نغمه‌ی کوتاه در ردیف موسیقی ایرانی</td></tr>
-<tr><td>سُری و کُرُن</td><td><bdi dir="ltr">Sori &amp; Koron</bdi></td><td>نشانه‌های ریزپرده در نت‌نویسی موسیقی ایرانی</td></tr>
+<tr><td>فاصله</td><td><bdi dir="ltr">Interval</bdi></td><td>فاصله‌ی ارتفاع میان دو نت<a class="keep-card" data-card="appendix-6-7" href="games/recall/index.html#keep-appendix-6-7">برای مرور نگه دار</a></td></tr>
+<tr><td>کادانس</td><td><bdi dir="ltr">Cadence</bdi></td><td>فرود یا پایان‌بندی یک جمله‌ی موسیقایی<a class="keep-card" data-card="appendix-6-8" href="games/recall/index.html#keep-appendix-6-8">برای مرور نگه دار</a></td></tr>
+<tr><td>موتیف</td><td><bdi dir="ltr">Motif</bdi></td><td>کوتاه‌ترین ایده‌ی موسیقایی که تکرار و دگرگون می‌شود<a class="keep-card" data-card="appendix-6-9" href="games/recall/index.html#keep-appendix-6-9">برای مرور نگه دار</a></td></tr>
+<tr><td>دستگاه</td><td><bdi dir="ltr">Dastgah</bdi></td><td>نظام مدال موسیقی ایرانی با گوشه‌ها و فضای حسی خاص<a class="keep-card" data-card="appendix-6-10" href="games/recall/index.html#keep-appendix-6-10">برای مرور نگه دار</a></td></tr>
+<tr><td>گوشه</td><td><bdi dir="ltr">Gusheh</bdi></td><td>نغمه‌ی کوتاه در ردیف موسیقی ایرانی<a class="keep-card" data-card="appendix-6-11" href="games/recall/index.html#keep-appendix-6-11">برای مرور نگه دار</a></td></tr>
+<tr><td>سُری و کُرُن</td><td><bdi dir="ltr">Sori &amp; Koron</bdi></td><td>نشانه‌های ریزپرده در نت‌نویسی موسیقی ایرانی<a class="keep-card" data-card="appendix-6-12" href="games/recall/index.html#keep-appendix-6-12">برای مرور نگه دار</a></td></tr>
 </tbody></table></div><h4>اقتصاد (فصل ۱۱)</h4><div class="table-wrap"><table>
 <thead><tr><th>اصطلاح</th><th>معادل انگلیسی</th><th>معنای ساده</th></tr></thead>
 <tbody>
-<tr><td>هزینه‌ی فرصت</td><td><bdi dir="ltr">Opportunity Cost</bdi></td><td>ارزش بهترین گزینه‌ی ازدست‌رفته</td></tr>
-<tr><td>تورم</td><td><bdi dir="ltr">Inflation</bdi></td><td>افزایش عمومی و پیوسته‌ی قیمت‌ها</td></tr>
-<tr><td>اسمی / واقعی</td><td><bdi dir="ltr">Nominal / Real</bdi></td><td>رقم بدون یا با احتساب اثر تورم</td></tr>
-<tr><td>کشش</td><td><bdi dir="ltr">Elasticity</bdi></td><td>حساسیت مقدار تقاضا یا عرضه به قیمت</td></tr>
-<tr><td>تفکر نهایی</td><td><bdi dir="ltr">Marginal Thinking</bdi></td><td>سنجیدن یک واحد بیشتر یا کمتر</td></tr>
-<tr><td>موجودی / جریان</td><td><bdi dir="ltr">Stock / Flow</bdi></td><td>مقدار در یک لحظه در برابر مقدار در یک دوره</td></tr>
+<tr><td>هزینه‌ی فرصت</td><td><bdi dir="ltr">Opportunity Cost</bdi></td><td>ارزش بهترین گزینه‌ی ازدست‌رفته<a class="keep-card" data-card="appendix-6-13" href="games/recall/index.html#keep-appendix-6-13">برای مرور نگه دار</a></td></tr>
+<tr><td>تورم</td><td><bdi dir="ltr">Inflation</bdi></td><td>افزایش عمومی و پیوسته‌ی قیمت‌ها<a class="keep-card" data-card="appendix-6-14" href="games/recall/index.html#keep-appendix-6-14">برای مرور نگه دار</a></td></tr>
+<tr><td>اسمی / واقعی</td><td><bdi dir="ltr">Nominal / Real</bdi></td><td>رقم بدون یا با احتساب اثر تورم<a class="keep-card" data-card="appendix-6-15" href="games/recall/index.html#keep-appendix-6-15">برای مرور نگه دار</a></td></tr>
+<tr><td>کشش</td><td><bdi dir="ltr">Elasticity</bdi></td><td>حساسیت مقدار تقاضا یا عرضه به قیمت<a class="keep-card" data-card="appendix-6-16" href="games/recall/index.html#keep-appendix-6-16">برای مرور نگه دار</a></td></tr>
+<tr><td>تفکر نهایی</td><td><bdi dir="ltr">Marginal Thinking</bdi></td><td>سنجیدن یک واحد بیشتر یا کمتر<a class="keep-card" data-card="appendix-6-17" href="games/recall/index.html#keep-appendix-6-17">برای مرور نگه دار</a></td></tr>
+<tr><td>موجودی / جریان</td><td><bdi dir="ltr">Stock / Flow</bdi></td><td>مقدار در یک لحظه در برابر مقدار در یک دوره<a class="keep-card" data-card="appendix-6-18" href="games/recall/index.html#keep-appendix-6-18">برای مرور نگه دار</a></td></tr>
 </tbody></table></div><h4>بورس (فصل ۱۲)</h4><div class="table-wrap"><table>
 <thead><tr><th>اصطلاح</th><th>معادل انگلیسی</th><th>معنای ساده</th></tr></thead>
 <tbody>
-<tr><td>نماد</td><td><bdi dir="ltr">Ticker</bdi></td><td>نام کوتاه شرکت در تابلوی بازار</td></tr>
-<tr><td>شاخص</td><td><bdi dir="ltr">Index</bdi></td><td>عدد نماینده‌ی وضعیت گروهی از سهم‌ها</td></tr>
-<tr><td>سود هر سهم</td><td><bdi dir="ltr">EPS</bdi></td><td>سود خالص تقسیم بر تعداد سهام</td></tr>
-<tr><td>نسبت قیمت به سود</td><td><bdi dir="ltr">P/E</bdi></td><td>قیمت سهم تقسیم بر سود هر سهم</td></tr>
-<tr><td>نقدشوندگی</td><td><bdi dir="ltr">Liquidity</bdi></td><td>سرعت و سهولت فروش بدون افت قیمت</td></tr>
-<tr><td>دامنه‌ی نوسان</td><td><bdi dir="ltr">Price Limit</bdi></td><td>حد مجاز تغییر روزانه‌ی قیمت در بورس تهران</td></tr>
+<tr><td>نماد</td><td><bdi dir="ltr">Ticker</bdi></td><td>نام کوتاه شرکت در تابلوی بازار<a class="keep-card" data-card="appendix-6-19" href="games/recall/index.html#keep-appendix-6-19">برای مرور نگه دار</a></td></tr>
+<tr><td>شاخص</td><td><bdi dir="ltr">Index</bdi></td><td>عدد نماینده‌ی وضعیت گروهی از سهم‌ها<a class="keep-card" data-card="appendix-6-20" href="games/recall/index.html#keep-appendix-6-20">برای مرور نگه دار</a></td></tr>
+<tr><td>سود هر سهم</td><td><bdi dir="ltr">EPS</bdi></td><td>سود خالص تقسیم بر تعداد سهام<a class="keep-card" data-card="appendix-6-21" href="games/recall/index.html#keep-appendix-6-21">برای مرور نگه دار</a></td></tr>
+<tr><td>نسبت قیمت به سود</td><td><bdi dir="ltr">P/E</bdi></td><td>قیمت سهم تقسیم بر سود هر سهم<a class="keep-card" data-card="appendix-6-22" href="games/recall/index.html#keep-appendix-6-22">برای مرور نگه دار</a></td></tr>
+<tr><td>نقدشوندگی</td><td><bdi dir="ltr">Liquidity</bdi></td><td>سرعت و سهولت فروش بدون افت قیمت<a class="keep-card" data-card="appendix-6-23" href="games/recall/index.html#keep-appendix-6-23">برای مرور نگه دار</a></td></tr>
+<tr><td>دامنه‌ی نوسان</td><td><bdi dir="ltr">Price Limit</bdi></td><td>حد مجاز تغییر روزانه‌ی قیمت در بورس تهران<a class="keep-card" data-card="appendix-6-24" href="games/recall/index.html#keep-appendix-6-24">برای مرور نگه دار</a></td></tr>
 </tbody></table></div><h4>استراتژی (فصل ۱۳)</h4><div class="table-wrap"><table>
 <thead><tr><th>اصطلاح</th><th>معادل انگلیسی</th><th>معنای ساده</th></tr></thead>
 <tbody>
-<tr><td>مزیت رقابتی</td><td><bdi dir="ltr">Competitive Advantage</bdi></td><td>دلیل ترجیح مشتری که تقلیدش دشوار است</td></tr>
-<tr><td>بده‌بستان</td><td><bdi dir="ltr">Trade-off</bdi></td><td>به دست آوردن چیزی به قیمت چیز دیگر</td></tr>
-<tr><td>خندق</td><td><bdi dir="ltr">Moat</bdi></td><td>مزیت پایدار در برابر رقبا</td></tr>
-<tr><td>تشخیص</td><td><bdi dir="ltr">Diagnosis</bdi></td><td>شناسایی چالش اصلی؛ جزء اول هسته‌ی استراتژی</td></tr>
-<tr><td>سیاست راهنما</td><td><bdi dir="ltr">Guiding Policy</bdi></td><td>رویکرد کلی برای مواجهه با چالش</td></tr>
-<tr><td>پیش‌مرگ</td><td><bdi dir="ltr">Pre-mortem</bdi></td><td>تصور شکست برای یافتن خطرها پیش از اجرا</td></tr>
+<tr><td>مزیت رقابتی</td><td><bdi dir="ltr">Competitive Advantage</bdi></td><td>دلیل ترجیح مشتری که تقلیدش دشوار است<a class="keep-card" data-card="appendix-6-25" href="games/recall/index.html#keep-appendix-6-25">برای مرور نگه دار</a></td></tr>
+<tr><td>بده‌بستان</td><td><bdi dir="ltr">Trade-off</bdi></td><td>به دست آوردن چیزی به قیمت چیز دیگر<a class="keep-card" data-card="appendix-6-26" href="games/recall/index.html#keep-appendix-6-26">برای مرور نگه دار</a></td></tr>
+<tr><td>خندق</td><td><bdi dir="ltr">Moat</bdi></td><td>مزیت پایدار در برابر رقبا<a class="keep-card" data-card="appendix-6-27" href="games/recall/index.html#keep-appendix-6-27">برای مرور نگه دار</a></td></tr>
+<tr><td>تشخیص</td><td><bdi dir="ltr">Diagnosis</bdi></td><td>شناسایی چالش اصلی؛ جزء اول هسته‌ی استراتژی<a class="keep-card" data-card="appendix-6-28" href="games/recall/index.html#keep-appendix-6-28">برای مرور نگه دار</a></td></tr>
+<tr><td>سیاست راهنما</td><td><bdi dir="ltr">Guiding Policy</bdi></td><td>رویکرد کلی برای مواجهه با چالش<a class="keep-card" data-card="appendix-6-29" href="games/recall/index.html#keep-appendix-6-29">برای مرور نگه دار</a></td></tr>
+<tr><td>پیش‌مرگ</td><td><bdi dir="ltr">Pre-mortem</bdi></td><td>تصور شکست برای یافتن خطرها پیش از اجرا<a class="keep-card" data-card="appendix-6-30" href="games/recall/index.html#keep-appendix-6-30">برای مرور نگه دار</a></td></tr>
 </tbody></table></div></div>
       </div>
       <nav class="pager" aria-label="پیمایش"><a class="prev" href="#app-5"><small>→ قبلی</small><b>پیوست ۵: جعبه ابزار عبارات کاربردی (آلمانی)</b></a><a class="next" href="#conclusion"><small>بعدی ←</small><b>نتیجه‌گیری</b></a></nav>
@@ -2314,7 +2512,7 @@ Gesprächsabschluss</p></td>
       <p>فراتر از ترجمه، هنر زندگی در چند زبان. نوشته دکتر مرتضی سرگلزایی جوان.</p>
     </div>
     <div>
-      <a href="index.html">صفحه معرفی کتاب</a>
+      <a href="landing.html">صفحه معرفی کتاب</a>
       <a href="https://msjavan.ir" target="_blank" rel="noopener">وب‌سایت نویسنده: msjavan.ir</a>
       <a href="https://gcra.ir" target="_blank" rel="noopener">کتاب GCRA: gcra.ir</a>
     </div>
@@ -2494,6 +2692,7 @@ Gesprächsabschluss</p></td>
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openM()}
   });
 })();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){})})}
 </script>
 </body>
 </html>

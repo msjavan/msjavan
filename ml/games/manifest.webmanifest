@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "ریز‌بین | بازی کشف‌های روزمره",
+  "short_name": "ریز‌بین",
+  "lang": "fa",
+  "dir": "rtl",
+  "description": "معماهای روزانه از زبان خرید و زندگی روزمره",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#193e35",
+  "background_color": "#f8f7f1",
+  "icons": [
+    {"src":"./assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./assets/maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
