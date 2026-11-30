@@ -1,3 +1,3 @@
 importScripts('../shared/offline.js');
-installPracticeShell('ml4-v1', []);
+installPracticeShell('ml6-v1', []);
 

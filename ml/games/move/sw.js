@@ -1,3 +1,3 @@
 importScripts('../shared/offline.js');
-installPracticeShell('ml4-v1', ["positions.js"]);
+installPracticeShell('ml6-v1', ["positions.js"]);
 

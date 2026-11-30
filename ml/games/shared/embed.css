@@ -1,0 +1,21 @@
+html[data-exercise-embed] body {
+  min-height: 0;
+}
+
+html[data-exercise-embed] :is(.top, .mast, .app-head, footer, body > .skip) {
+  display: none;
+}
+
+html[data-exercise-embed] main {
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(.375rem, 2vw, 1rem);
+}
+
+html[data-exercise-embed] .narrow {
+  max-width: 100%;
+}
+
+html[data-exercise-embed] :is(.panel, .game-panel) {
+  min-width: 0;
+}
